@@ -62,3 +62,10 @@ h3{margin:0}
 .about-leadership strong,.about-leadership span{display:block}
 .about-leadership strong{color:var(--ink)}
 .about-leadership span{font-size:.9rem}
+
+.about p + p{margin-top:.75rem}
+.about-product{margin-top:1.15rem;font-size:1.1rem}
+.about-features{display:grid;gap:.55rem;margin:.55rem 0 0;color:var(--muted)}
+.about-features dt{font-weight:750;color:var(--ink)}
+.about-features dd{margin:0}
+.about .about-product-copy{margin-top:.55rem}
