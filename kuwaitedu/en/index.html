@@ -6,12 +6,13 @@
   <title>KuwaitEdu School Edition | Masark Smart</title>
   <meta name="description" content="School software from Masark Smart. Teachers publish learning missions and follow student progress through the Knowledge Tree and Learning DNA.">
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/en/">
-  <link rel="stylesheet" href="/kuwaitedu/product.css?v=20261218-dna">
+  <link rel="stylesheet" href="/kuwaitedu/product.css?v=20261218-dna-values">
   <link rel="stylesheet" href="/kuwaitedu/tree-preview.css">
   <script type="module" src="/kuwaitedu/school-tree-preview.js"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
+  <script defer src="/kuwaitedu/school-fingerprint.js?v=20261218-preview"></script>
 </head>
 <body>
   <header class="top shell">
@@ -76,12 +77,26 @@
         <p>The platform applies the idea introduced in the book <cite>Learning DNA</cite> through the student’s learning record.</p>
         <p>In The Secret of the Coast, the teacher can use AI to draft a summary and a next step from the learning record, then review and approve the note before students see it.</p>
       </div>
-      <div class="evidence-visual"><img src="/kuwaitedu/learning-dna.png" alt="Learning DNA illustration" loading="lazy">
-      <dl class="evidence-list">
-        <div><dt>Lesson viewing</dt><dd>Video</dd></div>
-        <div><dt>Concept review</dt><dd>Flashcards</dd></div>
-        <div><dt>Understanding check</dt><dd>Quiz</dd></div>
-      </dl></div>
+      <div class="dna-preview">
+        <p class="dna-example">Illustrative example from The Secret of the Coast</p>
+        <div class="dna-chart">
+          <canvas aria-hidden="true" data-school-dna data-signals="3,4,2,1,1"></canvas>
+          <nav class="dna-channels" aria-label="Learning activity in this example">
+            <a href="#fingerprint-activity" data-dna-channel="video" style="--position:14%;--channel:#77d9ff" aria-current="true"><strong>3</strong><span>Video starts</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="cards" style="--position:32%;--channel:#d7c2ff"><strong>4</strong><span>Cards reviewed</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="audio" style="--position:50%;--channel:#ffcf82"><strong>2</strong><span>Audio plays</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="quizzes" style="--position:68%;--channel:#83edbb"><strong>1</strong><span>Quiz submitted</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="missions" style="--position:86%;--channel:#c3ed8f"><strong>1</strong><span>Mission completed</span></a>
+          </nav>
+        </div>
+        <div class="dna-readout" id="fingerprint-activity" data-dna-lesson aria-label="Activity details">
+          <p tabindex="-1" data-dna-metric="video" data-activity-count="3" data-dna-highlight>The Secret of the Coast video was started 3 times.</p>
+          <p tabindex="-1" data-dna-metric="cards" data-activity-count="4">Answers were revealed on 4 flashcards during review.</p>
+          <p tabindex="-1" data-dna-metric="audio" data-activity-count="2">The student completed 2 flashcard audio readings.</p>
+          <p tabindex="-1" data-dna-metric="quizzes" data-activity-count="1">The student submitted a short quiz on the main idea.</p>
+          <p tabindex="-1" data-dna-metric="missions" data-activity-count="1">The student completed the Secret of the Coast mission and its activities.</p>
+        </div>
+      </div>
     </section>
 
     <section class="school-access" id="school-access" aria-labelledby="access-title">

@@ -6,12 +6,13 @@
   <title>KuwaitEdu School Edition | شركة مسارك الذكية</title>
   <meta name="description" content="منصة مدرسية من مسارك الذكية. ينشر المعلّم مهام التعلّم، ويتابع تقدّم الطلاب عبر شجرة المعرفة وDNA التعلّم.">
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/">
-  <link rel="stylesheet" href="product.css?v=20261218-dna">
+  <link rel="stylesheet" href="product.css?v=20261218-dna-values">
   <link rel="stylesheet" href="tree-preview.css">
   <script type="module" src="school-tree-preview.js"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
+  <script defer src="/kuwaitedu/school-fingerprint.js?v=20261218-preview"></script>
 </head>
 <body>
   <header class="top shell">
@@ -76,12 +77,26 @@
         <p>تطبّق المنصة فكرة كتاب «<bdi lang="en" dir="ltr">DNA</bdi> التعلّم» من خلال سجلّ تعلّم الطالب.</p>
         <p>في «سرّ الساحل»، يستعين المعلّم بالذكاء الاصطناعي لصياغة خلاصة وخطوة تالية من سجل التعلّم، ثم يراجع الخلاصة ويعتمدها قبل أن تظهر للطالب.</p>
       </div>
-      <div class="evidence-visual"><img src="learning-dna.png" alt="التمثيل البصري للبصمة التعليمية" loading="lazy">
-      <dl class="evidence-list">
-        <div><dt>مشاهدة الدرس</dt><dd>الفيديو</dd></div>
-        <div><dt>مراجعة المفاهيم</dt><dd>البطاقات</dd></div>
-        <div><dt>التحقّق من الفهم</dt><dd>الاختبار</dd></div>
-      </dl></div>
+      <div class="dna-preview">
+        <p class="dna-example">مثال توضيحي من درس «سرّ الساحل»</p>
+        <div class="dna-chart">
+          <canvas aria-hidden="true" data-school-dna data-signals="3,4,2,1,1"></canvas>
+          <nav class="dna-channels" aria-label="نشاط التعلّم المسجّل في المثال">
+            <a href="#fingerprint-activity" data-dna-channel="video" style="--position:14%;--channel:#77d9ff" aria-current="true"><strong>٣</strong><span>تشغيل الفيديو</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="cards" style="--position:32%;--channel:#d7c2ff"><strong>٤</strong><span>مراجعة البطاقات</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="audio" style="--position:50%;--channel:#ffcf82"><strong>٢</strong><span>استماع مكتمل</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="quizzes" style="--position:68%;--channel:#83edbb"><strong>١</strong><span>اختبار مُسلّم</span></a>
+            <a href="#fingerprint-activity" data-dna-channel="missions" style="--position:86%;--channel:#c3ed8f"><strong>١</strong><span>مهمة مكتملة</span></a>
+          </nav>
+        </div>
+        <div class="dna-readout" id="fingerprint-activity" data-dna-lesson aria-label="تفاصيل النشاط">
+          <p tabindex="-1" data-dna-metric="video" data-activity-count="3" data-dna-highlight>شُغّل فيديو «سرّ الساحل» ٣ مرات.</p>
+          <p tabindex="-1" data-dna-metric="cards" data-activity-count="4">كُشفت إجابات ٤ بطاقات أثناء المراجعة.</p>
+          <p tabindex="-1" data-dna-metric="audio" data-activity-count="2">أكمل الطالب الاستماع إلى قراءتين صوتيتين للبطاقات.</p>
+          <p tabindex="-1" data-dna-metric="quizzes" data-activity-count="1">سلّم الطالب اختبارًا قصيرًا عن الفكرة الرئيسة.</p>
+          <p tabindex="-1" data-dna-metric="missions" data-activity-count="1">أُكملت مهمة «سرّ الساحل» بعد إنهاء أنشطتها.</p>
+        </div>
+      </div>
     </section>
 
     <section class="school-access" id="school-access" aria-labelledby="access-title">
