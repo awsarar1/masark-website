@@ -62,6 +62,10 @@ p { margin: .8rem 0 0; }
   background: #102b58;
 }
 .hero p { max-width: 52ch; color: #e1ecff; font-size: clamp(1.02rem, 1.5vw, 1.2rem); margin: 1.15rem 0 1.45rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.brochure-download { gap: .5rem; border: 1px solid #a8c0e5; color: var(--white); }
+.brochure-download:hover { background: #204982; }
+.brochure-download bdi, .brochure-download span { color: #d4e4ff; font-size: .8rem; }
 .hero a:focus-visible, .contact a:focus-visible { outline-color: #e1ecff; }
 .audience-paths { border-block: 1px solid #6384bd; }
 .audience {
