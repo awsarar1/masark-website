@@ -10,18 +10,18 @@ function initialize(preview) {
     const english = document.documentElement.lang === 'en';
     const t = (ar, en) => english ? en : ar;
     const units = [
-        [t('القراءة والفهم', 'Reading comprehension'), [
-            [t('سرّ الساحل', 'The Secret of the Coast'), t('تحديد الفكرة الرئيسة', 'Identify the main idea')],
-            [t('سرّ الساحل', 'The Secret of the Coast'), t('الاستدلال بتفصيل من النص', 'Use a detail as evidence')],
-            [t('الطفل والبحر', 'The Child and the Sea'), t('تلخيص أحداث النص', 'Summarise the events')]]],
-        [t('معالم الكويت والمعارف', 'Kuwait and its landmarks'), [
-            [t('الكويت على الخريطة', 'Kuwait on the Map'), t('تحديد موقع الكويت', 'Locate Kuwait on the map')],
-            [t('نوافذ على الكويت', 'Windows on Kuwait'), t('وصف معلم من الكويت', 'Describe a Kuwaiti landmark')]]],
-        [t('المفردات والتراكيب', 'Vocabulary and structures'), [
-            [t('معنى المفردة', 'Word meaning'), t('استنتاج المعنى من السياق', 'Infer meaning from context')],
-            [t('حوار المعارف', 'A Dialogue of Acquaintances'), t('استخدام كلمة في جملة', 'Use a word in a sentence')]]],
-        [t('التعبير الكتابي', 'Written expression'), [
-            [t('التعليق على مشهد', 'Responding to a scene'), t('كتابة وصف قصير', 'Write a short description')]]]
+        [t('الفهم', 'Understanding'), [
+            [t('استكشاف فكرة', 'Explore an idea'), t('تحديد الفكرة الرئيسة', 'Identify the main idea')],
+            [t('استكشاف فكرة', 'Explore an idea'), t('شرح الفكرة بأمثلة', 'Explain an idea with examples')],
+            [t('تأمّل ومراجعة', 'Reflect and review'), t('تلخيص ما تعلّمه', 'Summarise what was learned')]]],
+        [t('التطبيق', 'Application'), [
+            [t('تدريب موجّه', 'Guided practice'), t('تطبيق الفكرة في مثال', 'Apply the idea to an example')],
+            [t('ممارسة مستقلة', 'Independent practice'), t('اختيار طريقة مناسبة', 'Choose an appropriate approach')]]],
+        [t('التحليل', 'Analysis'), [
+            [t('مقارنة أمثلة', 'Compare examples'), t('تمييز أوجه الشبه والاختلاف', 'Identify similarities and differences')],
+            [t('تفسير نتيجة', 'Interpret a result'), t('دعم الإجابة بدليل', 'Support an answer with evidence')]]],
+        [t('التعبير', 'Communication'), [
+            [t('عرض فكرة', 'Present an idea'), t('عرض الفكرة بوضوح', 'Communicate the idea clearly')]]]
     ];
     const scores = [[0, 0, 0, 0, 0, 0, 0, 0], [93, 61, 36, 69, 43, 0, 0, 0], [96, 88, 79, 93, 87, 91, 82, 80]];
     const svg = preview.querySelector('svg');
@@ -64,7 +64,7 @@ function initialize(preview) {
     function render(next, focusOutcome = false) {
         phase = next;
         let cursor = 0;
-        const tree = [{ title: t('اللغة العربية · الصف الرابع', 'Arabic · Grade 4'),
+        const tree = [{ title: t('رحلة التعلّم', 'Learning journey'),
             masteryPercent: Math.round(scores[phase].reduce((sum, value) => sum + value, 0) / scores[phase].length),
             children: units.map(([title, skills], index) => {
                 const lessons = [...new Set(skills.map(([lesson]) => lesson))]

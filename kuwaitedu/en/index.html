@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/kuwaitedu/product.css?v=20261218-dna-values">
   <link rel="stylesheet" href="/kuwaitedu/tree-preview.css">
-  <script type="module" src="/kuwaitedu/school-tree-preview.js"></script>
+  <script type="module" src="/kuwaitedu/school-tree-preview.js?v=general"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
@@ -23,8 +23,8 @@
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">From each lesson to the Knowledge Tree</h1>
-        <p>Teachers publish a lesson and mission for their class. Students watch, review flashcards and take the quiz, then see their progress in the Knowledge Tree and Learning DNA.</p>
+        <h1 id="hero-title">From learning activity to visible progress</h1>
+        <p>Teachers prepare, approve and publish activities. Students learn through videos, flashcards and assessments, then see their progress in the Knowledge Tree and Learning DNA.</p>
         <div class="actions">
           <a class="button primary" href="mailto:info@masarkai.com?subject=KuwaitEdu%20School%20Edition%20%E2%80%94%20Demo%20request">Request a demo</a>
           <a class="button secondary" href="#school-access">School access</a>
@@ -32,11 +32,11 @@
       </div>
       <div class="tree-preview" data-school-tree-preview>
         <div class="tree-preview-scene">
-          <img src="/kuwaitedu/knowledge-tree.png" alt="The KuwaitEdu Knowledge Tree" fetchpriority="high">
+          <img src="/kuwaitedu/knowledge-tree-en.png?v=general" alt="The KuwaitEdu Knowledge Tree" fetchpriority="high">
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive Knowledge Tree" hidden><g></g></svg>
         </div>
         <div class="tree-preview-controls" data-tree-controls hidden>
-          <p class="tree-preview-example">Illustrative Grade 4 Arabic tree · The course is the trunk, each unit is a branch, each lesson is a leaf, and each outcome is a fruit.</p>
+          <p class="tree-preview-example">Illustrative Knowledge Tree. Each fruit represents a learning outcome, and its colour changes as mastery develops.</p>
 <div class="tree-preview-phases" role="group" aria-label="Learning stages">
             <button type="button" data-tree-phase>Start</button>
             <button type="button" data-tree-phase>Practice</button>
@@ -44,7 +44,7 @@
             <button type="button" data-tree-play aria-pressed="false">Watch it grow</button>
           </div>
           <div class="tree-preview-outcomes">
-            <div class="tree-preview-outcome"><label for="tree-preview-unit">Focus on a unit</label><select id="tree-preview-unit" data-tree-units><option value="">All units</option></select></div>
+            <div class="tree-preview-outcome"><label for="tree-preview-unit">Focus on a group of skills</label><select id="tree-preview-unit" data-tree-units><option value="">All skills</option></select></div>
             <div class="tree-preview-outcome">
             <label for="tree-preview-outcome">Choose a fruit or learning outcome</label>
             <select id="tree-preview-outcome" data-tree-outcomes></select>
@@ -55,15 +55,15 @@
       </div>
     </section>
 
-    <section class="lesson" aria-labelledby="coast-title">
+    <section class="lesson" aria-labelledby="journey-title">
       <figure class="lesson-image">
-        <img src="/kuwaitedu/secret-of-the-coast.jpg" alt="Illustrated scenes from The Secret of the Coast" loading="lazy">
-        <figcaption>Arabic · Grade 4</figcaption>
+        <img src="/kuwaitedu/learning-illustration.jpg" alt="Example of visual learning content" loading="lazy">
+        <figcaption>Visual learning content</figcaption>
       </figure>
       <div>
-        <h2 id="coast-title">The Secret of the Coast</h2>
+        <h2 id="journey-title">The learning journey</h2>
         <ol class="steps">
-          <li><strong>The teacher prepares the lesson.</strong> They review and approve the video, flashcards and quiz, then assign the mission to their class.</li>
+          <li><strong>The teacher prepares the materials.</strong> They review and approve the video, flashcards and quiz, then assign the mission to their class.</li>
           <li><strong>The student learns step by step.</strong> They watch the video, review the flashcards, submit their answers and see feedback.</li>
           <li><strong>The school follows progress.</strong> Teachers see where follow-up is needed and school leaders review results across classes.</li>
         </ol>
@@ -73,12 +73,12 @@
     <section class="evidence" aria-labelledby="dna-title">
       <div>
         <h2 id="dna-title">Learning DNA</h2>
-        <p>The Knowledge Tree shows what students have mastered. Learning DNA shows how they learned by bringing together lesson viewing, flashcard review, listening and quiz activity.</p>
+        <p>The Knowledge Tree shows what students have mastered. Learning DNA shows how they learned by bringing together video viewing, flashcard review, listening and assessment activity.</p>
         <p>The platform applies the idea introduced in the book <cite>Learning DNA</cite> through the student’s learning record.</p>
-        <p>In The Secret of the Coast, the teacher can use AI to draft a summary and a next step from the learning record, then review and approve the note before students see it.</p>
+        <p>Teachers can use AI to draft a summary and a next step from the learning record, then review and approve the note before students see it.</p>
       </div>
       <div class="dna-preview">
-        <p class="dna-example">Illustrative example from The Secret of the Coast</p>
+        <p class="dna-example">Illustrative example from a learning record</p>
         <div class="dna-chart">
           <canvas aria-hidden="true" data-school-dna data-signals="3,4,2,1,1"></canvas>
           <nav class="dna-channels" aria-label="Learning activity in this example">
@@ -90,11 +90,11 @@
           </nav>
         </div>
         <div class="dna-readout" id="fingerprint-activity" data-dna-lesson aria-label="Activity details">
-          <p tabindex="-1" data-dna-metric="video" data-activity-count="3" data-dna-highlight>The Secret of the Coast video was started 3 times.</p>
+          <p tabindex="-1" data-dna-metric="video" data-activity-count="3" data-dna-highlight>An educational video was started 3 times.</p>
           <p tabindex="-1" data-dna-metric="cards" data-activity-count="4">Answers were revealed on 4 flashcards during review.</p>
           <p tabindex="-1" data-dna-metric="audio" data-activity-count="2">The student completed 2 flashcard audio readings.</p>
-          <p tabindex="-1" data-dna-metric="quizzes" data-activity-count="1">The student submitted a short quiz on the main idea.</p>
-          <p tabindex="-1" data-dna-metric="missions" data-activity-count="1">The student completed the Secret of the Coast mission and its activities.</p>
+          <p tabindex="-1" data-dna-metric="quizzes" data-activity-count="1">The student submitted a short assessment to check understanding.</p>
+          <p tabindex="-1" data-dna-metric="missions" data-activity-count="1">The student finished the activities in a learning mission.</p>
         </div>
       </div>
     </section>
