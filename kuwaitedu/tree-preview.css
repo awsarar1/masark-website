@@ -1,8 +1,8 @@
 .tree-preview { min-width: 0; background: #e9efe7; color: #183d34; }
-.tree-preview-scene { position: relative; min-height: 13rem; aspect-ratio: 1.7; overflow: hidden; background: #dce6d8; }
+.tree-preview-scene { position: relative; min-height: 16rem; aspect-ratio: 1.88; overflow: hidden; background: #dce6d8; }
 .tree-preview-scene > img,
 .tree-preview-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tree-preview-scene > img { object-fit: cover; }
+.tree-preview-scene > img { object-fit: contain; }
 .tree-preview-scene > svg { padding: .35rem .6rem; }
 .tree-preview [hidden] { display: none; }
 .tree-preview[data-tree-ready] .tree-preview-scene { background: #dce6d8 url('tree-background.jpg') center 76% / cover no-repeat; }
@@ -46,7 +46,6 @@
 }
 .tree-preview-example { margin: 0 0 .4rem; font-size: .82rem; color: #34554a; }
 
-.tree-preview-scene { aspect-ratio: 1.88; min-height: 16rem; }
 .tree-preview .kt-v3-subject-label rect,
 .tree-preview .kt-v3-unit-label rect, .tree-preview .kt-v3-skill-label rect {
     fill: #fffef6; stroke: #a7bfa9;
@@ -62,6 +61,7 @@
 .tree-preview .kt-v3-labels-layer { pointer-events: none; }
 .tree-preview-outcomes { display: grid; grid-template-columns: .85fr 1.15fr; gap: .8rem; }
 @media (max-width: 700px) {
+    .tree-preview-scene { min-height: 0; aspect-ratio: 1.4; }
     .tree-preview .kt-v3-skill-label,.tree-preview .kt-lesson-name { display: none; }
 }
 @media (max-width: 540px) {

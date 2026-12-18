@@ -87,7 +87,7 @@ function initialize(preview) {
         const layers = renderer.render(model);
         decorateLivingTree(svg, layers, model);
         currentSkills = model.units.flatMap(unit => unit.skills);
-        const groups = [layers.roots, layers.trunk, layers.primaryBranches, layers.lessons, layers.leaves];
+        const groups = [layers.roots, layers.trunk, layers.primaryBranches, layers.lessons, layers.leaves, layers.labels];
         const boxes = groups.filter(group => group.children.length).map(group => group.getBBox());
         const left = Math.min(...boxes.map(box => box.x)) - 70;
         const top = Math.min(...boxes.map(box => box.y)) - 65;
