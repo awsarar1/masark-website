@@ -7,11 +7,17 @@
   <meta name="description" content="منصة مدرسية من مسارك الذكية. ينشر المعلّم مهام التعلّم، ويتابع تقدّم الطلاب عبر شجرة المعرفة والبصمة التعليمية.">
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/">
   <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="tree-preview.css">
+  <script type="module" src="school-tree-preview.js"></script>
+  <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
+  <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
+  <link rel="stylesheet" href="/language.css">
 </head>
 <body>
   <header class="top shell">
     <a class="wordmark" href="../"><bdi>KuwaitEdu School Edition</bdi><small>من شركة مسارك الذكية</small></a>
-    <a class="company-link" href="../#services">خدمات الشركة</a>
+    <a class="company-link" href="/#services">خدمات الشركة</a>
+    <div class="languages" aria-label="لغة الموقع"><a href="/kuwaitedu/" lang="ar" hreflang="ar" aria-current="page"><span class="flag flag-kw" aria-hidden="true"></span>العربية</a><a href="/kuwaitedu/en/" lang="en" hreflang="en"><span class="flag flag-uk" aria-hidden="true"></span>English</a></div>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
@@ -23,10 +29,26 @@
           <a class="button secondary" href="#school-access">دخول المدرسة</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="knowledge-tree.png" alt="شجرة معرفة من واجهة KuwaitEdu على خلفية خليج الكويت" fetchpriority="high">
-        <figcaption>شجرة المعرفة</figcaption>
-      </figure>
+      <div class="tree-preview" data-school-tree-preview>
+        <div class="tree-preview-scene">
+          <img src="knowledge-tree.png" alt="شجرة المعرفة في KuwaitEdu" fetchpriority="high">
+          <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="شجرة معرفة تفاعلية" hidden><g></g></svg>
+        </div>
+        <div class="tree-preview-controls" data-tree-controls hidden>
+          <p class="tree-preview-example">نموذج توضيحي من درس «سرّ الساحل»</p>
+<div class="tree-preview-phases" role="group" aria-label="مراحل التعلّم">
+            <button type="button" data-tree-phase>البداية</button>
+            <button type="button" data-tree-phase>التدريب</button>
+            <button type="button" data-tree-phase>الإتقان</button>
+            <button type="button" data-tree-play aria-pressed="false">شاهد النمو</button>
+          </div>
+          <div class="tree-preview-outcome">
+            <label for="tree-preview-outcome">اختر ثمرة أو مخرج تعلّم</label>
+            <select id="tree-preview-outcome" data-tree-outcomes></select>
+          </div>
+          <p class="tree-preview-status" role="status" data-tree-status></p>
+        </div>
+      </div>
     </section>
 
     <section class="lesson" aria-labelledby="coast-title">

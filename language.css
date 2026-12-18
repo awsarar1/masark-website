@@ -1,0 +1,7 @@
+.languages{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.2rem .35rem}
+.languages a{display:inline-flex;align-items:center;gap:.25rem;min-height:2.25rem;color:#153a31;padding:.2rem .35rem;text-decoration:none;font-size:.8rem;border-radius:.45rem}
+.languages a[aria-current="page"]{background:#dcece2;font-weight:750}
+.flag{display:inline-block;width:1.28rem;height:.85rem;border:1px solid #183a32;border-radius:.12rem;overflow:hidden;position:relative;flex:none}
+.flag-kw{background:linear-gradient(#007a3d 0 33.33%,#fff 33.33% 66.66%,#ce1126 66.66%)}
+.flag-kw::after{content:"";position:absolute;inset:0;background:#101111;clip-path:polygon(0 0,29% 33%,29% 67%,0 100%)}
+.flag-uk{background:linear-gradient(90deg,transparent 42%,#c8102e 42% 58%,transparent 58%),linear-gradient(transparent 40%,#c8102e 40% 60%,transparent 60%),linear-gradient(90deg,transparent 35%,#fff 35% 65%,transparent 65%),linear-gradient(transparent 33%,#fff 33% 67%,transparent 67%),linear-gradient(29deg,transparent 42%,#fff 42% 47%,#c8102e 47% 53%,#fff 53% 58%,transparent 58%),linear-gradient(-29deg,transparent 42%,#fff 42% 47%,#c8102e 47% 53%,#fff 53% 58%,transparent 58%),#012169}
