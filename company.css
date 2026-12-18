@@ -149,6 +149,10 @@ figcaption a { color: var(--blue); }
 }
 .demo-form textarea { resize: vertical; }
 .demo-form button { justify-self: start; border: 0; font: inherit; font-weight: 750; cursor: pointer; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.demo-form .brochure-download { border: 1px solid #a8c0e5; background: transparent; }
+.demo-form .brochure-download:hover { background: #204982; }
+.demo-form [hidden] { display: none; }
 .demo-form :is(input, select, textarea, button):focus-visible { outline: 2px solid #fff; outline-offset: .2rem; }
 .form-privacy { font-size: .85rem; margin: 0; }
 .contact .form-confirmation {
