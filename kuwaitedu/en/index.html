@@ -35,16 +35,19 @@
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive Knowledge Tree" hidden><g></g></svg>
         </div>
         <div class="tree-preview-controls" data-tree-controls hidden>
-          <p class="tree-preview-example">Illustrative example from The Secret of the Coast</p>
+          <p class="tree-preview-example">Illustrative Grade 4 Arabic tree · The course is the trunk, each unit is a branch, each lesson is a leaf, and each outcome is a fruit.</p>
 <div class="tree-preview-phases" role="group" aria-label="Learning stages">
             <button type="button" data-tree-phase>Start</button>
             <button type="button" data-tree-phase>Practice</button>
             <button type="button" data-tree-phase>Mastery</button>
             <button type="button" data-tree-play aria-pressed="false">Watch it grow</button>
           </div>
-          <div class="tree-preview-outcome">
+          <div class="tree-preview-outcomes">
+            <div class="tree-preview-outcome"><label for="tree-preview-unit">Focus on a unit</label><select id="tree-preview-unit" data-tree-units><option value="">All units</option></select></div>
+            <div class="tree-preview-outcome">
             <label for="tree-preview-outcome">Choose a fruit or learning outcome</label>
             <select id="tree-preview-outcome" data-tree-outcomes></select>
+          </div>
           </div>
           <p class="tree-preview-status" role="status" data-tree-status></p>
         </div>

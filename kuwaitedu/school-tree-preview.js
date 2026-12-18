@@ -11,13 +11,19 @@ function initialize(preview) {
     const t = (ar, en) => english ? en : ar;
     const units = [
         [t('القراءة والفهم', 'Reading comprehension'), [
-            t('تحديد الفكرة الرئيسة', 'Identify the main idea'), t('الاستدلال بتفصيل من النص', 'Use a detail as evidence')]],
-        [t('المفردات', 'Vocabulary'), [
-            t('فهم معنى الكلمة من السياق', 'Infer word meaning from context'), t('استخدام كلمة في جملة', 'Use a word in a sentence')]],
-        [t('التعبير', 'Expression'), [
-            t('وصف مشهد من الدرس', 'Describe a scene'), t('إعادة سرد الأحداث', 'Retell the events')]]
+            [t('سرّ الساحل', 'The Secret of the Coast'), t('تحديد الفكرة الرئيسة', 'Identify the main idea')],
+            [t('سرّ الساحل', 'The Secret of the Coast'), t('الاستدلال بتفصيل من النص', 'Use a detail as evidence')],
+            [t('الطفل والبحر', 'The Child and the Sea'), t('تلخيص أحداث النص', 'Summarise the events')]]],
+        [t('معالم الكويت والمعارف', 'Kuwait and its landmarks'), [
+            [t('الكويت على الخريطة', 'Kuwait on the Map'), t('تحديد موقع الكويت', 'Locate Kuwait on the map')],
+            [t('نوافذ على الكويت', 'Windows on Kuwait'), t('وصف معلم من الكويت', 'Describe a Kuwaiti landmark')]]],
+        [t('المفردات والتراكيب', 'Vocabulary and structures'), [
+            [t('معنى المفردة', 'Word meaning'), t('استنتاج المعنى من السياق', 'Infer meaning from context')],
+            [t('حوار المعارف', 'A Dialogue of Acquaintances'), t('استخدام كلمة في جملة', 'Use a word in a sentence')]]],
+        [t('التعبير الكتابي', 'Written expression'), [
+            [t('التعليق على مشهد', 'Responding to a scene'), t('كتابة وصف قصير', 'Write a short description')]]]
     ];
-    const scores = [[0, 0, 0, 0, 0, 0], [65, 26, 58, 0, 73, 45], [96, 83, 92, 88, 95, 79]];
+    const scores = [[0, 0, 0, 0, 0, 0, 0, 0], [93, 61, 36, 69, 43, 0, 0, 0], [96, 88, 79, 93, 87, 91, 82, 80]];
     const svg = preview.querySelector('svg');
     const scene = svg.querySelector('g');
     const controls = preview.querySelector('[data-tree-controls]');
@@ -25,6 +31,7 @@ function initialize(preview) {
     const play = preview.querySelector('[data-tree-play]');
     const outcomes = preview.querySelector('[data-tree-outcomes]');
     const live = preview.querySelector('[data-tree-status]');
+    const unitPicker = preview.querySelector('[data-tree-units]');
     const layout = new TreeLayoutEngine({ width: 2200, height: 1450 });
     const mapper = new TreeDataMapper({ skillsPerCluster: 2 });
     const renderer = new TreeSceneRenderer({ svg, scene });
@@ -33,33 +40,48 @@ function initialize(preview) {
     let currentSkills = [];
     let timer;
 
-    units.flatMap(([, skills]) => skills).forEach((name, index) => {
+    units.forEach(([name], index) => unitPicker.add(new Option(name, String(index))));
+    units.flatMap(([, skills]) => skills).forEach(([, name], index) => {
         outcomes.add(new Option(name, String(index)));
     });
 
     function showSelection() {
         const skill = currentSkills[selected];
+        const unit = unitPicker.value;
+        scene.querySelectorAll('[data-tree-unit]').forEach(node => {
+            const muted = unit !== "" && node.dataset.treeUnit !== unit;
+            node.classList.toggle('tree-preview-muted', muted);
+            if (node.hasAttribute('data-outcome-index')) node.setAttribute('tabindex', muted ? '-1' : '0');
+        });
         outcomes.value = String(selected);
         scene.querySelectorAll('[data-outcome-index]').forEach((node, index) => {
             node.setAttribute('aria-pressed', String(index === selected));
         });
         const score = skill.displayScore ? new Intl.NumberFormat(english ? 'en' : 'ar-KW', { style: 'percent' }).format(skill.masteryPercent / 100) : '';
-        live.textContent = [skill.title, skill.displayStage, score].filter(Boolean).join(' · ');
+        live.textContent = [skill.source.lessonTitle, skill.title, skill.displayStage, score].filter(Boolean).join(' · ');
     }
 
     function render(next, focusOutcome = false) {
         phase = next;
-        const tree = [{ title: t('اللغة العربية', 'Arabic'), children: units.map(([title, skills], index) => {
-            const lessonId = index + 1;
-            return { title, lessons: [{ id: lessonId, title: t('سرّ الساحل', 'The Secret of the Coast') }],
-                children: skills.map((name, skillIndex) => {
-                    const id = index * 2 + skillIndex;
-                    const masteryPercent = scores[phase][id];
-                    const growthStatus = masteryPercent >= 85 ? 'Flourishing' : masteryPercent >= 50 ? 'Growing' :
+        let cursor = 0;
+        const tree = [{ title: t('اللغة العربية · الصف الرابع', 'Arabic · Grade 4'),
+            masteryPercent: Math.round(scores[phase].reduce((sum, value) => sum + value, 0) / scores[phase].length),
+            children: units.map(([title, skills], index) => {
+                const lessons = [...new Set(skills.map(([lesson]) => lesson))]
+                    .map((title, lessonIndex) => ({ title, id: index * 10 + lessonIndex + 1 }));
+                const children = skills.map(([lessonTitle, title]) => {
+                    const id = ++cursor;
+                    const masteryPercent = scores[phase][id - 1];
+                    const growthStatus = masteryPercent >= 85 ? 'Flourishing' : masteryPercent >= 60 ? 'Stable' :
+                        masteryPercent >= 50 ? 'Growing' : masteryPercent >= 40 ? 'NeedsReview' :
                         masteryPercent > 0 ? 'Emerging' : 'NotStarted';
-                    return { id: id + 1, title: name, lessonId, masteryPercent, intelligence: { growthStatus } };
-                }) };
-        }) }];
+                    return { id, title, lessonTitle, lessonId: lessons.find(lesson => lesson.title === lessonTitle).id,
+                        masteryPercent, intelligence: { growthStatus } };
+                });
+                const masteryPercent = Math.round(children.reduce((sum, outcome) => sum + outcome.masteryPercent, 0) / children.length);
+                return { title, lessons, children, masteryPercent };
+            })
+        }];
         const model = mapper.map(tree);
         layout.calculate(model);
         const layers = renderer.render(model);
@@ -92,6 +114,8 @@ function initialize(preview) {
 
     function selectOutcome(index) {
         selected = index;
+        const unit = String(currentSkills[index].unitIndex);
+        if (unitPicker.value !== '' && unitPicker.value !== unit) unitPicker.value = unit;
         showSelection();
     }
 
@@ -99,6 +123,11 @@ function initialize(preview) {
         cancelPlayback();
         render(index, false);
     }));
+    unitPicker.addEventListener('change', () => {
+        const index = currentSkills.findIndex(skill => String(skill.unitIndex) === unitPicker.value);
+        if (index >= 0) selected = index;
+        showSelection();
+    });
     outcomes.addEventListener('change', () => selectOutcome(Number(outcomes.value)));
     svg.addEventListener('click', event => {
         const node = event.target.closest('[data-outcome-index]');
