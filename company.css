@@ -30,7 +30,12 @@ h3{margin:0}
 .hero a:focus-visible,.contact a:focus-visible{outline-color:#f9ffe9}
 .section{padding-block:clamp(2.3rem,6vw,4.6rem);border-bottom:1px solid var(--line)}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,4vw,3.25rem);align-items:center;margin-top:1.25rem}
-.product img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:1rem}
+.product-features{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;align-items:start}
+.product-features figure{margin:0;min-width:0}
+.product-features img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:.8rem}
+.product-knowledge-tree{width:100%;max-width:21rem;justify-self:center}
+.product-features figcaption{padding:.4rem .1rem 0;font-weight:700;font-size:.92rem}
+@media(max-width:450px){.product-features{grid-template-columns:1fr}}
 .product p,.section p{color:var(--muted);max-width:55ch}
 .product .button{background:#185447;color:#fff}
 .product .button:hover{background:#143e34}
