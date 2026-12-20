@@ -8,8 +8,23 @@
     const recorded = canvas.dataset.signals.split(',').map(Number);
     const channels = [...document.querySelectorAll('[data-dna-channel]')];
     const colors = channels.map(channel => getComputedStyle(channel).getPropertyValue('--channel').trim());
+    const summary = strand.querySelector('[data-dna-activity]');
+    const summaryCount = summary.querySelector('[data-dna-summary-count]');
+    const summaryName = summary.querySelector('[data-dna-summary-name]');
+    const countFormat = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-KW' : 'en');
     const steps = 120;
-    let selected = -1;
+    let selected = channels.findIndex(channel => channel.hasAttribute('aria-current'));
+
+    function strandRadius(width, height) {
+        return width < 570 ? Math.min(49, width * .125) : height * .23;
+    }
+
+    function showActivity(target, index) {
+        summaryCount.textContent = countFormat.format(Number(target.dataset.activityCount));
+        summaryName.textContent = channels[index].querySelector('span').textContent;
+        summary.style.setProperty('--activity-color', colors[index]);
+        summary.hidden = false;
+    }
 
     function paint() {
         if (!ctx) return;
@@ -23,7 +38,7 @@
         const mobile = canvas.clientWidth < 570;
         const reverse = !mobile && getComputedStyle(canvas).direction === 'rtl';
         const length = mobile ? height : width;
-        const radius = mobile ? Math.min(52, width * .16) : height * .23;
+        const radius = strandRadius(width, height);
 
         function point(step, side) {
             const position = step / steps;
@@ -75,6 +90,8 @@
         rails(true);
     }
 
+    const initialActivity = strand.querySelector('[data-dna-highlight]');
+    if (initialActivity && selected >= 0) showActivity(initialActivity, selected);
     paint();
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(paint).observe(canvas);
     else window.addEventListener('resize', paint);
@@ -96,8 +113,8 @@
                 if (history) history.open = true;
             }
             target.setAttribute('data-dna-highlight', '');
-            target.focus({ preventScroll: true });
-            target.scrollIntoView({ block: 'center' });
+            showActivity(target, index);
+            strand.scrollIntoView({ block: 'nearest' });
             paint();
         });
     });
@@ -108,7 +125,7 @@
         const x = event.clientX - bounds.left;
         const y = event.clientY - bounds.top;
         const crossAxis = mobile ? Math.abs(x - bounds.width / 2) : Math.abs(y - bounds.height / 2);
-        const radius = mobile ? Math.min(52, bounds.width * .16) : bounds.height * .23;
+        const radius = strandRadius(bounds.width, bounds.height);
         if (crossAxis > radius + 8) return;
 
         const position = mobile ? y / bounds.height : x / bounds.width;
