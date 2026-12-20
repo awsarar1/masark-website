@@ -182,3 +182,51 @@ figcaption a { color: var(--blue); }
 @media (max-width: 23rem) {
   .product-features { grid-template-columns: 1fr; }
 }
+
+.assistant-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 12px 22px;
+}
+
+.assistant-gallery > a {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #b9cdee;
+  border-radius: 14px;
+  background: #f8fbff;
+  color: #173a68;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.assistant-gallery > a:is(:hover, :focus-visible) {
+  border-color: #255cb0;
+  text-decoration: underline;
+}
+
+.assistant-shot {
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 24vw, 262px);
+  padding: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9f0fb;
+}
+
+.assistant-shot img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 610px) {
+  .assistant-gallery { grid-template-columns: minmax(0, 1fr); }
+  .assistant-shot { height: clamp(168px, 60vw, 245px); }
+}
