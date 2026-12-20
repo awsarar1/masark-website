@@ -56,23 +56,29 @@ p { margin: .8rem 0 0; }
 .blue { background: var(--blue); color: var(--white); }
 .blue:hover { background: var(--navy); }
 .hero {
-  display: grid; grid-template-columns: 1.65fr 1fr; align-items: center;
-  gap: clamp(1.8rem, 5vw, 5rem); padding: clamp(1.6rem, 6vw, 5.2rem);
-  min-height: 31rem; border-radius: 1.3rem; color: var(--white);
+  --hero-padding: clamp(1.35rem, 4vw, 3.3rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.6rem); padding: var(--hero-padding);
+  border-radius: 1.3rem; color: var(--white);
   background: #102b58;
 }
 .hero p { max-width: 52ch; color: #e1ecff; font-size: clamp(1.02rem, 1.5vw, 1.2rem); margin: 1.15rem 0 1.45rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.hero-visual { margin: 0; min-width: 0; }
+.hero-visual img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: .9rem; }
+.hero-visual figcaption { color: #e1ecff; text-align: center; font-size: clamp(.78rem, 1.35vw, .95rem); }
+.hero-visual figcaption span { display: inline; margin: 0; color: inherit; font-size: inherit; }
+.hero-visual figcaption > bdi { margin-inline: .15rem; }
 .brochure-download { gap: .5rem; border: 1px solid #a8c0e5; color: var(--white); }
 .brochure-download:hover { background: #204982; }
 .brochure-download bdi, .brochure-download span { color: #d4e4ff; font-size: .8rem; }
 .hero a:focus-visible, .contact a:focus-visible { outline-color: #e1ecff; }
-.audience-paths { border-block: 1px solid #6384bd; }
+.audience-paths { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid #6384bd; }
 .audience {
   display: flex; justify-content: space-between; align-items: center; gap: .9rem; text-decoration: none;
   padding: clamp(1rem, 2.2vw, 1.6rem) .7rem; min-height: 6rem;
 }
-.audience + .audience { border-block-start: 1px solid #6384bd; }
+.audience + .audience { border-inline-start: 1px solid #6384bd; }
 .audience:hover { background: #204982; }
 .audience strong, .audience small { display: block; }
 .audience strong { font-size: clamp(1.2rem, 2vw, 1.65rem); line-height: 1.35; }
@@ -165,13 +171,19 @@ figcaption a { color: var(--blue); }
 }
 @media (max-width: 48rem) {
   .hero, .school, .governance, .about, .contact, .contact:has(.demo-form) { grid-template-columns: 1fr; }
-  .hero { min-height: 0; }
+  .hero-visual { grid-row: 1; margin: calc(0px - var(--hero-padding)) calc(0px - var(--hero-padding)) 0; }
+  .hero-visual img { border-radius: 1.3rem 1.3rem 0 0; }
+  .hero-visual figcaption { padding-inline: .45rem; }
   .header-request { display: none; }
 }
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 1.5rem); }
   .top { gap: .55rem .7rem; }
   .top nav { gap: .25rem .85rem; font-size: .92rem; }
+  .hero-actions { display: grid; }
+  .hero-actions .button { text-align: center; }
+  .audience-paths { grid-template-columns: 1fr; }
+  .audience + .audience { border-inline-start: 0; border-block-start: 1px solid #6384bd; }
   .brand img { width: 2.4rem; height: 2.4rem; }
   .brand small { font-size: .63rem; }
   .role-grid { grid-template-columns: 1fr; }
