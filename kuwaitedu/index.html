@@ -8,13 +8,13 @@
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/">
   <link rel="stylesheet" href="product.css?v=dna-activity1">
   <link rel="stylesheet" href="tree-preview.css?v=fruit-details1">
-  <script type="module" src="school-tree-preview.js?v=fruit-details1"></script>
+  <script type="module" src="school-tree-preview.js?v=learner1"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
-  <script defer src="/kuwaitedu/school-fingerprint.js?v=activity-details1"></script>
-  <link rel="stylesheet" href="/kuwaitedu/forest-preview.css?v=1">
-  <script type="module" src="/kuwaitedu/forest-preview.js?v=1"></script>
+  <script type="module" src="/kuwaitedu/school-fingerprint.js?v=learner1"></script>
+  <link rel="stylesheet" href="/kuwaitedu/forest-preview.css?v=learner1">
+  <script type="module" src="/kuwaitedu/forest-preview.js?v=learner1"></script>
   <link rel="stylesheet" href="/assets/studio.css?v=1">
   <script defer src="/assets/studio.js?v=1"></script>
 </head>
@@ -36,6 +36,11 @@
         </div>
       </div>
       <div class="tree-preview" id="knowledge-tree" data-school-tree-preview>
+        <div class="learner-preview-context" data-learner-tree-context hidden>
+          <strong></strong>
+          <a href="#dna-title">افتح DNA التعلّم</a>
+          <a href="#knowledge-forest">العودة إلى الغابة</a>
+        </div>
         <div class="tree-preview-scene">
           <img src="knowledge-tree.png?v=general" alt="شجرة المعرفة في KuwaitEdu" fetchpriority="high">
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="شجرة معرفة تفاعلية" hidden><g></g></svg>
@@ -110,6 +115,11 @@
         <p>يستعين المعلّم بالذكاء الاصطناعي لصياغة خلاصة وخطوة تالية من سجل التعلّم، ثم يراجع الخلاصة ويعتمدها قبل أن تظهر للطالب.</p>
       </div>
       <div class="dna-preview">
+        <div class="learner-preview-context" data-learner-dna-context hidden>
+          <strong></strong>
+          <a href="#knowledge-tree">العودة إلى شجرة الطالب</a>
+          <a href="#knowledge-forest">العودة إلى الغابة</a>
+        </div>
         <p class="dna-example">مثال توضيحي من سجلّ التعلّم</p>
         <div class="dna-chart">
           <canvas aria-hidden="true" data-school-dna data-signals="3,4,2,1,1"></canvas>

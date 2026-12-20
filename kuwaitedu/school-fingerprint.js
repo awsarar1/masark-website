@@ -1,3 +1,5 @@
+import { activeDemoLearner as learner, english, localize as t } from './school-demo-learners.js?v=1';
+
 (() => {
     const canvas = document.querySelector('[data-school-dna]');
     const strand = document.getElementById('fingerprint-activity');
@@ -5,15 +7,34 @@
     canvas.closest('.dna-preview')?.setAttribute('data-dna-enhanced', '');
 
     const ctx = canvas.getContext('2d');
-    const recorded = canvas.dataset.signals.split(',').map(Number);
+    const recorded = learner?.activity ?? canvas.dataset.signals.split(',').map(Number);
     const channels = [...document.querySelectorAll('[data-dna-channel]')];
     const colors = channels.map(channel => getComputedStyle(channel).getPropertyValue('--channel').trim());
     const summary = strand.querySelector('[data-dna-activity]');
     const summaryCount = summary.querySelector('[data-dna-summary-count]');
     const summaryName = summary.querySelector('[data-dna-summary-name]');
-    const countFormat = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-KW' : 'en');
+    const countFormat = new Intl.NumberFormat(english ? 'en' : 'ar-KW');
     const steps = 120;
     let selected = channels.findIndex(channel => channel.hasAttribute('aria-current'));
+
+    if (learner) {
+        const context = document.querySelector('[data-learner-dna-context]');
+        context.querySelector('strong').textContent = t(`سجل أنشطة ${learner.name}`, `${learner.name}’s activity record`);
+        context.hidden = false;
+        const descriptions = [
+            t('عدد مرات بدء تشغيل الفيديوهات التعليمية.', 'Number of times educational videos were started.'),
+            t('عدد البطاقات التي كُشفت إجاباتها أثناء المراجعة.', 'Number of flashcards whose answers were revealed during review.'),
+            t('عدد قراءات البطاقات الصوتية المكتملة.', 'Number of completed audio readings of flashcards.'),
+            t('عدد الاختبارات القصيرة التي سلّمها الطالب.', 'Number of short assessments submitted.'),
+            t('عدد مهام التعلّم التي أنهى الطالب أنشطتها.', 'Number of learning missions completed.')
+        ];
+        channels.forEach((channel, index) => {
+            channel.querySelector('strong').textContent = countFormat.format(recorded[index]);
+            const metric = strand.querySelector(`[data-dna-metric="${channel.dataset.dnaChannel}"]`);
+            metric.dataset.activityCount = String(recorded[index]);
+            metric.textContent = descriptions[index];
+        });
+    }
 
     function strandRadius(width, height) {
         return width < 570 ? Math.min(49, width * .125) : height * .23;

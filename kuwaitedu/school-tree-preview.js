@@ -2,25 +2,24 @@ import { TreeDataMapper } from './KnowledgeTree/v3/Mapping/tree-data-mapper.js';
 import { TreeLayoutEngine } from './KnowledgeTree/v3/Layout/tree-layout-engine.js';
 import { TreeSceneRenderer } from './KnowledgeTree/v3/Rendering/tree-scene-renderer.js';
 import { decorateLivingTree } from './KnowledgeTree/v3/Rendering/tree-living-design.js';
+import { activeDemoLearner as learner, demoGroups, english, localize as t } from './school-demo-learners.js?v=1';
 
 const preview = document.querySelector('[data-school-tree-preview]');
 if (preview) initialize(preview);
 
 function initialize(preview) {
-    const english = document.documentElement.lang === 'en';
-    const t = (ar, en) => english ? en : ar;
     const units = [
-        [t('الفهم', 'Understanding'), [
+        [demoGroups[0], [
             [t('استكشاف فكرة', 'Explore an idea'), t('تحديد الفكرة الرئيسة', 'Identify the main idea')],
             [t('استكشاف فكرة', 'Explore an idea'), t('شرح الفكرة بأمثلة', 'Explain an idea with examples')],
             [t('تأمّل ومراجعة', 'Reflect and review'), t('تلخيص ما تعلّمه', 'Summarise what was learned')]]],
-        [t('التطبيق', 'Application'), [
+        [demoGroups[1], [
             [t('تدريب موجّه', 'Guided practice'), t('تطبيق الفكرة في مثال', 'Apply the idea to an example')],
             [t('ممارسة مستقلة', 'Independent practice'), t('اختيار طريقة مناسبة', 'Choose an appropriate approach')]]],
-        [t('التحليل', 'Analysis'), [
+        [demoGroups[2], [
             [t('مقارنة أمثلة', 'Compare examples'), t('تمييز أوجه الشبه والاختلاف', 'Identify similarities and differences')],
             [t('تفسير نتيجة', 'Interpret a result'), t('دعم الإجابة بدليل', 'Support an answer with evidence')]]],
-        [t('التعبير', 'Communication'), [
+        [demoGroups[3], [
             [t('عرض فكرة', 'Present an idea'), t('عرض الفكرة بوضوح', 'Communicate the idea clearly')]]]
     ];
     const scores = [[0, 0, 0, 0, 0, 0, 0, 0], [93, 61, 36, 69, 43, 0, 0, 0], [96, 88, 79, 93, 87, 91, 82, 80]];
@@ -39,10 +38,26 @@ function initialize(preview) {
     const layout = new TreeLayoutEngine({ width: 2200, height: 1450 });
     const mapper = new TreeDataMapper({ skillsPerCluster: 2 });
     const renderer = new TreeSceneRenderer({ svg, scene });
-    let phase = 1;
+    let phase = learner ? 2 : 1;
     let selected = 0;
     let currentSkills = [];
     let timer;
+
+    if (learner) {
+        const context = preview.querySelector('[data-learner-tree-context]');
+        context.querySelector('strong').textContent = `${learner.name} · ${t('متوسط الإتقان', 'Average mastery')} ${percent.format(learner.average / 100)}`;
+        context.hidden = false;
+        const syncLanguageLinks = () => {
+            document.querySelectorAll('.languages a[hreflang]').forEach(link => {
+                const target = new URL(link.href);
+                target.searchParams.set('learner', learner.id);
+                target.hash = location.hash || '#knowledge-tree';
+                link.href = target.href;
+            });
+        };
+        syncLanguageLinks();
+        window.addEventListener('hashchange', syncLanguageLinks);
+    }
 
     units.forEach(([name], index) => unitPicker.add(new Option(name, String(index))));
     units.flatMap(([, skills]) => skills).forEach(([, name], index) => {
@@ -69,14 +84,20 @@ function initialize(preview) {
     function render(next, focusOutcome = false) {
         phase = next;
         let cursor = 0;
-        const tree = [{ title: t('رحلة التعلّم', 'Learning journey'),
-            masteryPercent: Math.round(scores[phase].reduce((sum, value) => sum + value, 0) / scores[phase].length),
+        const stageFactor = [0, 0.7, 1][phase];
+        const tree = [{ title: learner?.name ?? t('رحلة التعلّم', 'Learning journey'),
+            masteryPercent: learner
+                ? Math.round(learner.average * stageFactor)
+                : Math.round(scores[phase].reduce((sum, value) => sum + value, 0) / scores[phase].length),
             children: units.map(([title, skills], index) => {
                 const lessons = [...new Set(skills.map(([lesson]) => lesson))]
                     .map((title, lessonIndex) => ({ title, id: index * 10 + lessonIndex + 1 }));
-                const children = skills.map(([lessonTitle, title]) => {
+                const children = skills.map(([lessonTitle, title], skillIndex) => {
                     const id = ++cursor;
-                    const masteryPercent = scores[phase][id - 1];
+                    const offset = (skillIndex - (skills.length - 1) / 2) * (skills.length === 2 ? 8 : 4);
+                    const masteryPercent = learner
+                        ? Math.round((learner.scores[index] + offset) * stageFactor)
+                        : scores[phase][id - 1];
                     const growthStatus = masteryPercent >= 85 ? 'Flourishing' : masteryPercent >= 60 ? 'Stable' :
                         masteryPercent >= 50 ? 'Growing' : masteryPercent >= 40 ? 'NeedsReview' :
                         masteryPercent > 0 ? 'Emerging' : 'NotStarted';

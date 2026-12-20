@@ -60,6 +60,23 @@
   border-radius: .4rem; background: #edf5ee; font-size: .89rem;
 }
 .forest-skills dd { margin: 0; font-weight: 750; }
+.forest-profile-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
+  margin-top: .65rem; padding: .35rem .85rem; border-radius: .55rem;
+  background: #17624d; color: #fff; font-weight: 750; text-decoration: none;
+}
+.forest-profile-link:hover { background: #0f4838; }
+.learner-preview-context {
+  padding: .75rem 1rem; border: 1px solid #bdd2c3; border-radius: .7rem; background: #fff; color: #173d32;
+}
+.learner-preview-context[hidden] { display: none; }
+.learner-preview-context strong { display: block; font-size: 1.12rem; }
+.learner-preview-context a {
+  min-height: 2.75rem; display: inline-flex; align-items: center;
+  margin-inline-end: .9rem; color: #17624d; font-weight: 700;
+}
+.tree-preview .learner-preview-context { border-radius: 0; }
+.evidence .learner-preview-context { margin-block-start: .65rem; }
 @media (max-width: 570px) {
   .forest-scene { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .28rem; padding: .35rem; }
   .forest-tree { grid-column: span 2; min-height: 5.1rem; }

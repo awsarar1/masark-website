@@ -2,21 +2,12 @@ import { TreeDataMapper } from './KnowledgeTree/v3/Mapping/tree-data-mapper.js';
 import { TreeLayoutEngine } from './KnowledgeTree/v3/Layout/tree-layout-engine.js';
 import { TreeSceneRenderer } from './KnowledgeTree/v3/Rendering/tree-scene-renderer.js';
 import { decorateLivingTree } from './KnowledgeTree/v3/Rendering/tree-living-design.js';
+import { english, localize as t, demoGroups as groups, demoLearners as learners, activeDemoLearner } from './school-demo-learners.js?v=1';
 
 const forest = document.querySelector('[data-forest-trees]');
 const detail = document.querySelector('[data-forest-detail]');
-const english = document.documentElement.lang === 'en';
-const t = (ar, en) => english ? en : ar;
 const percent = new Intl.NumberFormat(english ? 'en' : 'ar-KW', { style: 'percent' });
 const format = score => percent.format(score / 100);
-const groups = [t('الفهم', 'Understanding'), t('التطبيق', 'Application'), t('التحليل', 'Analysis'), t('التعبير', 'Communication')];
-const learners = [
-    ['yousef', t('يوسف', 'Yousef'), [50, 45, 33, 24]],
-    ['noura', t('نورة', 'Noura'), [96, 92, 88, 92]],
-    ['mariam', t('مريم', 'Mariam'), [80, 74, 61, 69]],
-    ['salem', t('سالم', 'Salem'), [64, 59, 45, 44]],
-    ['layan', t('ليان', 'Layan'), [92, 85, 78, 77]]
-].map(([id, name, scores]) => ({ id, name, scores, average: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) }));
 const mapper = new TreeDataMapper({ skillsPerCluster: 2 });
 const layout = new TreeLayoutEngine({ width: 2200, height: 1450 });
 const ns = 'http://www.w3.org/2000/svg';
@@ -67,7 +58,10 @@ function select(learner, button) {
         group.append(text('dt', name), text('dd', format(learner.scores[index])));
         skills.append(group);
     });
-    detail.replaceChildren(heading, skills);
+    const profile = text('a', t('افتح ملف التعلّم', 'Open learning profile'));
+    profile.className = 'forest-profile-link';
+    profile.href = `?learner=${encodeURIComponent(learner.id)}#knowledge-tree`;
+    detail.replaceChildren(heading, skills, profile);
     detail.hidden = false;
 }
 
@@ -85,4 +79,5 @@ for (const learner of learners) {
     drawTree(svg, learner);
     button.addEventListener('click', () => select(learner, button));
 }
-select(learners[1], forest.querySelector('[data-learner="noura"]'));
+const initial = activeDemoLearner ?? learners[1];
+select(initial, forest.querySelector(`[data-learner="${initial.id}"]`));

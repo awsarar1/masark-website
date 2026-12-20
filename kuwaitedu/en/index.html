@@ -8,13 +8,13 @@
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/kuwaitedu/product.css?v=dna-activity1">
   <link rel="stylesheet" href="/kuwaitedu/tree-preview.css?v=fruit-details1">
-  <script type="module" src="/kuwaitedu/school-tree-preview.js?v=fruit-details1"></script>
+  <script type="module" src="/kuwaitedu/school-tree-preview.js?v=learner1"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
-  <script defer src="/kuwaitedu/school-fingerprint.js?v=activity-details1"></script>
-  <link rel="stylesheet" href="/kuwaitedu/forest-preview.css?v=1">
-  <script type="module" src="/kuwaitedu/forest-preview.js?v=1"></script>
+  <script type="module" src="/kuwaitedu/school-fingerprint.js?v=learner1"></script>
+  <link rel="stylesheet" href="/kuwaitedu/forest-preview.css?v=learner1">
+  <script type="module" src="/kuwaitedu/forest-preview.js?v=learner1"></script>
   <link rel="stylesheet" href="/assets/studio.css?v=1">
   <script defer src="/assets/studio.js?v=1"></script>
 </head>
@@ -36,6 +36,11 @@
         </div>
       </div>
       <div class="tree-preview" id="knowledge-tree" data-school-tree-preview>
+        <div class="learner-preview-context" data-learner-tree-context hidden>
+          <strong></strong>
+          <a href="#dna-title">Open Learning DNA</a>
+          <a href="#knowledge-forest">Back to the forest</a>
+        </div>
         <div class="tree-preview-scene">
           <img src="/kuwaitedu/knowledge-tree-en.png?v=general" alt="The KuwaitEdu Knowledge Tree" fetchpriority="high">
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive Knowledge Tree" hidden><g></g></svg>
@@ -110,6 +115,11 @@
         <p>Teachers can use AI to draft a summary and a next step from the learning record, then review and approve the note before students see it.</p>
       </div>
       <div class="dna-preview">
+        <div class="learner-preview-context" data-learner-dna-context hidden>
+          <strong></strong>
+          <a href="#knowledge-tree">Back to the learner’s tree</a>
+          <a href="#knowledge-forest">Back to the forest</a>
+        </div>
         <p class="dna-example">Illustrative example from a learning record</p>
         <div class="dna-chart">
           <canvas aria-hidden="true" data-school-dna data-signals="3,4,2,1,1"></canvas>
