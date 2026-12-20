@@ -209,6 +209,7 @@ figcaption a { color: var(--blue); }
 
 .assistant-shot {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   height: clamp(150px, 24vw, 262px);
   padding: 6px;
