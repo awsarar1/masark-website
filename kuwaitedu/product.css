@@ -30,6 +30,12 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.65rem); }
 .primary:hover { background: #f0ffc3; }
 .secondary { border: 1px solid #8eb5a4; }
 .secondary:hover { background: #285749; }
+.hero-actions .button { justify-content: center; text-align: center; }
+.hero-actions .brochure-download { gap: .45rem; }
+.hero-actions .brochure-download bdi { font-size: .8rem; }
+@media (max-width: 430px) {
+  .hero-actions { display: grid; }
+}
 figure { margin: 0; position: relative; overflow: hidden; }
 .hero-figure { min-height: 25rem; background: linear-gradient(#dde8d9, #d9c5a2); }
 .hero-figure img { position: absolute; width: 100%; height: 100%; object-fit: contain; object-position: center; }
