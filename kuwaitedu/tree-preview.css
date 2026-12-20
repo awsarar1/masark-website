@@ -7,7 +7,7 @@
 .tree-preview [hidden] { display: none; }
 .tree-preview[data-tree-ready] .tree-preview-scene { background: #dce6d8 url('tree-background.jpg') center 76% / cover no-repeat; }
 
-.tree-preview [data-outcome-index] { cursor: pointer; outline: none; }
+.tree-preview [data-outcome-index] { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .tree-preview [data-outcome-index]:focus-visible .kt-outcome-target,
 .tree-preview [data-outcome-index][aria-pressed="true"] .kt-outcome-target {
     stroke: #174332; stroke-width: 4; stroke-dasharray: 5 5; r: 65;
@@ -35,7 +35,20 @@
     width: 100%; min-height: 2.3rem; padding: .2rem .45rem; color: #173d32;
     border: 1px solid #9bb6a4; border-radius: .5rem; background: #fff;
 }
-.tree-preview-status { min-height: 1.65rem; margin: .35rem 0 0; font-size: .87rem; color: #294b40; }
+.tree-preview-status {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+    margin-block-end: .85rem; padding: .75rem; border: 1px solid #bdd2c3;
+    border-inline-start: .3rem solid #24725c; border-radius: .8rem; background: #fff;
+}
+.tree-preview-skill strong, .tree-preview-mastery strong { display: block; line-height: 1.25; }
+.tree-preview-skill strong { font-size: clamp(1rem, 2.6vw, 1.25rem); }
+.tree-preview-skill span { color: #34554a; font-size: .85rem; }
+.tree-preview-mastery {
+    max-width: 8rem; padding: .4rem .6rem; border-radius: .55rem;
+    background: #e4f2e9; text-align: center;
+}
+.tree-preview-mastery span { display: block; font-size: .75rem; font-weight: 700; }
+.tree-preview-mastery strong { font-size: clamp(1.05rem, 4vw, 1.5rem); }
 @media (max-width: 440px) {
     .tree-preview [data-tree-play] { margin-inline-start: 0; }
     .tree-preview-controls { padding-inline: .7rem; }
@@ -62,7 +75,16 @@
 .tree-preview-outcomes { display: grid; grid-template-columns: .85fr 1.15fr; gap: .8rem; }
 @media (max-width: 700px) {
     .tree-preview-scene { min-height: 0; aspect-ratio: 1.4; }
-    .tree-preview .kt-v3-skill-label,.tree-preview .kt-lesson-name { display: none; }
+    .tree-preview .kt-v3-skill-label, .tree-preview .kt-lesson-name,
+    .tree-preview .svg-unit-mastery, .tree-preview .svg-trunk-mastery { display: none; }
+    .tree-preview :is(.kt-v3-unit-label, .kt-v3-subject-label) rect {
+        transform-box: fill-box; transform-origin: center; transform: scale(2.25, 1.35);
+    }
+    .tree-preview .kt-v3-unit-label[data-tree-unit="1"] { translate: -165px 0; }
+    .tree-preview .kt-v3-unit-label[data-tree-unit="2"] { translate: 165px 0; }
+    .tree-preview :is(.svg-unit-title, .svg-trunk-title) {
+        font-size: 72px; font-weight: 750; dominant-baseline: central;
+    }
 }
 @media (max-width: 540px) {
     .tree-preview-outcomes { grid-template-columns: 1fr; gap: 0; }

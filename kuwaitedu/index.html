@@ -7,8 +7,8 @@
   <meta name="description" content="منصة مدرسية من مسارك الذكية. ينشر المعلّم مهام التعلّم، ويتابع تقدّم الطلاب عبر شجرة المعرفة وDNA التعلّم.">
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/">
   <link rel="stylesheet" href="product.css?v=brochure-actions1">
-  <link rel="stylesheet" href="tree-preview.css?v=full-tree">
-  <script type="module" src="school-tree-preview.js?v=full-tree"></script>
+  <link rel="stylesheet" href="tree-preview.css?v=fruit-details1">
+  <script type="module" src="school-tree-preview.js?v=fruit-details1"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
@@ -39,6 +39,16 @@
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="شجرة معرفة تفاعلية" hidden><g></g></svg>
         </div>
         <div class="tree-preview-controls" data-tree-controls hidden>
+          <div class="tree-preview-status" role="status" aria-atomic="true" data-tree-status>
+            <div class="tree-preview-skill">
+              <strong data-tree-skill></strong>
+              <span data-tree-skill-context></span>
+            </div>
+            <div class="tree-preview-mastery">
+              <span>نسبة الإتقان</span>
+              <strong data-tree-score></strong>
+            </div>
+          </div>
           <p class="tree-preview-example">نموذج توضيحي لشجرة المعرفة. تمثّل الثمار مخرجات التعلّم، وتتغيّر ألوانها مع تقدّم الإتقان.</p>
 <div class="tree-preview-phases" role="group" aria-label="مراحل التعلّم">
             <button type="button" data-tree-phase>البداية</button>
@@ -53,7 +63,6 @@
             <select id="tree-preview-outcome" data-tree-outcomes></select>
           </div>
           </div>
-          <p class="tree-preview-status" role="status" data-tree-status></p>
         </div>
       </div>
     </section>

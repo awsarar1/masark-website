@@ -7,8 +7,8 @@
   <meta name="description" content="School software from Masark Smart. Teachers publish learning missions and follow student progress through the Knowledge Tree and Learning DNA.">
   <link rel="canonical" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/kuwaitedu/product.css?v=brochure-actions1">
-  <link rel="stylesheet" href="/kuwaitedu/tree-preview.css?v=full-tree">
-  <script type="module" src="/kuwaitedu/school-tree-preview.js?v=full-tree"></script>
+  <link rel="stylesheet" href="/kuwaitedu/tree-preview.css?v=fruit-details1">
+  <script type="module" src="/kuwaitedu/school-tree-preview.js?v=fruit-details1"></script>
   <link rel="alternate" hreflang="ar" href="https://masarkai.com/kuwaitedu/">
   <link rel="alternate" hreflang="en" href="https://masarkai.com/kuwaitedu/en/">
   <link rel="stylesheet" href="/language.css">
@@ -39,6 +39,16 @@
           <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive Knowledge Tree" hidden><g></g></svg>
         </div>
         <div class="tree-preview-controls" data-tree-controls hidden>
+          <div class="tree-preview-status" role="status" aria-atomic="true" data-tree-status>
+            <div class="tree-preview-skill">
+              <strong data-tree-skill></strong>
+              <span data-tree-skill-context></span>
+            </div>
+            <div class="tree-preview-mastery">
+              <span>Mastery</span>
+              <strong data-tree-score></strong>
+            </div>
+          </div>
           <p class="tree-preview-example">Illustrative Knowledge Tree. Each fruit represents a learning outcome, and its colour changes as mastery develops.</p>
 <div class="tree-preview-phases" role="group" aria-label="Learning stages">
             <button type="button" data-tree-phase>Start</button>
@@ -53,7 +63,6 @@
             <select id="tree-preview-outcome" data-tree-outcomes></select>
           </div>
           </div>
-          <p class="tree-preview-status" role="status" data-tree-status></p>
         </div>
       </div>
     </section>

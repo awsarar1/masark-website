@@ -30,7 +30,11 @@ function initialize(preview) {
     const options = [...preview.querySelectorAll('[data-tree-phase]')];
     const play = preview.querySelector('[data-tree-play]');
     const outcomes = preview.querySelector('[data-tree-outcomes]');
-    const live = preview.querySelector('[data-tree-status]');
+    const result = preview.querySelector('[data-tree-status]');
+    const skillName = result.querySelector('[data-tree-skill]');
+    const skillContext = result.querySelector('[data-tree-skill-context]');
+    const mastery = result.querySelector('[data-tree-score]');
+    const percent = new Intl.NumberFormat(english ? 'en' : 'ar-KW', { style: 'percent' });
     const unitPicker = preview.querySelector('[data-tree-units]');
     const layout = new TreeLayoutEngine({ width: 2200, height: 1450 });
     const mapper = new TreeDataMapper({ skillsPerCluster: 2 });
@@ -57,8 +61,9 @@ function initialize(preview) {
         scene.querySelectorAll('[data-outcome-index]').forEach((node, index) => {
             node.setAttribute('aria-pressed', String(index === selected));
         });
-        const score = skill.displayScore ? new Intl.NumberFormat(english ? 'en' : 'ar-KW', { style: 'percent' }).format(skill.masteryPercent / 100) : '';
-        live.textContent = [skill.source.lessonTitle, skill.title, skill.displayStage, score].filter(Boolean).join(' · ');
+        skillName.textContent = skill.title;
+        skillContext.textContent = [skill.source.lessonTitle, skill.displayStage].filter(Boolean).join(' · ');
+        mastery.textContent = skill.displayScore ? percent.format(skill.masteryPercent / 100) : t('لم يُقَس بعد', 'Not assessed yet');
     }
 
     function render(next, focusOutcome = false) {
@@ -86,6 +91,12 @@ function initialize(preview) {
         layout.calculate(model);
         const layers = renderer.render(model);
         decorateLivingTree(svg, layers, model);
+        if (english) {
+            layers.labels.querySelector('.svg-trunk-mastery').textContent = percent.format(model.subject.masteryPercent / 100);
+            layers.labels.querySelectorAll('.svg-unit-mastery').forEach((label, index) => {
+                label.textContent = percent.format(model.units[index].masteryPercent / 100);
+            });
+        }
         currentSkills = model.units.flatMap(unit => unit.skills);
         const groups = [layers.roots, layers.trunk, layers.primaryBranches, layers.lessons, layers.leaves, layers.labels];
         const boxes = groups.filter(group => group.children.length).map(group => group.getBBox());
@@ -131,7 +142,9 @@ function initialize(preview) {
     outcomes.addEventListener('change', () => selectOutcome(Number(outcomes.value)));
     svg.addEventListener('click', event => {
         const node = event.target.closest('[data-outcome-index]');
-        if (node) selectOutcome(Number(node.dataset.outcomeIndex));
+        if (!node) return;
+        selectOutcome(Number(node.dataset.outcomeIndex));
+        result.scrollIntoView({ block: 'nearest' });
     });
     svg.addEventListener('keydown', event => {
         const node = event.target.closest('[data-outcome-index]');
