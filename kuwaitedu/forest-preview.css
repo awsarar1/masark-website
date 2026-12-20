@@ -1,0 +1,68 @@
+.forest-preview {
+  margin-block-start: 1.25rem;
+  padding: clamp(1rem, 3vw, 2.1rem);
+  border: 1px solid #c2d9d0;
+  border-radius: 1.25rem;
+  background: #f9fcf8;
+}
+.forest-preview > p { max-width: 66ch; margin-block: .45rem 1rem; }
+.forest-scene {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: .5rem;
+  padding: .7rem;
+  border: 1px solid #b6d2c6;
+  border-radius: .9rem;
+  background: linear-gradient(#d9eaf3, #e0efdd 44%, #c2dcaa);
+}
+.forest-scene:empty { display: none; }
+.forest-tree {
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  align-content: end;
+  width: 100%;
+  min-width: 0;
+  min-height: 5.7rem;
+  padding: .14rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: transparent;
+  color: #143a32;
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.forest-tree:is(:hover, [aria-pressed="true"]) {
+  background: #ffffff91;
+  border-color: #437962;
+}
+.forest-tree:focus-visible { outline: 3px solid #146249; outline-offset: 1px; }
+.forest-tree svg { display: block; width: var(--tree-width); max-width: 100%; aspect-ratio: 1.12; overflow: visible; pointer-events: none; }
+.forest-tree .kt-lesson-name, .forest-tree .kt-fruit-chip { display: none; }
+.forest-tree strong { font-size: .91rem; }
+.forest-tree span { font-size: .78rem; font-weight: 700; }
+.forest-detail {
+  margin-block-start: .65rem;
+  padding: .75rem;
+  border: 1px solid #bdd2c3;
+  border-inline-start: .3rem solid #24725c;
+  border-radius: .75rem;
+  background: #fff;
+}
+.forest-detail-heading { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+.forest-detail-heading p { margin: 0; color: #285344; }
+.forest-skills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem .85rem; margin: .55rem 0 0; }
+.forest-skills > div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; padding: .3rem .45rem;
+  border-radius: .4rem; background: #edf5ee; font-size: .89rem;
+}
+.forest-skills dd { margin: 0; font-weight: 750; }
+@media (max-width: 570px) {
+  .forest-scene { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .28rem; padding: .35rem; }
+  .forest-tree { grid-column: span 2; min-height: 5.1rem; }
+  .forest-tree:nth-child(4) { grid-column: 2 / span 2; }
+  .forest-tree:nth-child(5) { grid-column: 4 / span 2; }
+}
