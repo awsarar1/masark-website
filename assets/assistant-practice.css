@@ -1,0 +1,54 @@
+.assistant-practice {
+  display: grid;
+  gap: .55rem;
+  margin-block: .9rem 1.15rem;
+  padding: clamp(.65rem, 2vw, 1rem);
+  border: 1px solid #c4d6f0;
+  border-radius: 1rem;
+  background: #f5f9ff;
+}
+.assistant-practice h4 { margin: 0 0 .2rem; font-size: 1.15rem; }
+.assistant-practice details { min-width: 0; border: 1px solid #c7d8ee; border-radius: .65rem; background: #fff; }
+.assistant-practice summary { min-height: 2.75rem; padding: .5rem .7rem; color: #153d75; font-weight: 750; cursor: pointer; }
+.assistant-practice > details[open] > summary { border-block-end: 1px solid #dce7f7; }
+.assistant-exercise { padding: .7rem; }
+.assistant-exercise p { margin: .35rem 0 .65rem; }
+.assistant-step { font-size: .85rem; color: #385982; font-weight: 700; }
+.assistant-exercise button, .assistant-exercise select {
+  color: #173b72;
+  background: #edf4ff;
+  border: 1px solid #9cb9e4;
+  border-radius: .5rem;
+  min-height: 2.75rem;
+  padding: .35rem .62rem;
+  font: inherit;
+}
+.assistant-exercise button { cursor: pointer; font-weight: 700; }
+.assistant-exercise button:hover { background: #e0edff; }
+.assistant-exercise button[aria-disabled="true"] { cursor: default; }
+.assistant-exercise button:focus-visible, .assistant-exercise select:focus-visible, .assistant-practice summary:focus-visible {
+  outline: 2px solid #215ba9;
+  outline-offset: 2px;
+}
+.assistant-quiz-options { display: grid; gap: .35rem; margin-block: .6rem; }
+.assistant-quiz-options button { text-align: start; }
+.assistant-quiz-options [data-result="correct"], .assistant-feedback[data-result="correct"] { color: #14503a; background: #e5f5eb; }
+.assistant-quiz-options [data-result="incorrect"], .assistant-feedback[data-result="incorrect"] { color: #713e0c; background: #fff1da; }
+.assistant-quiz-options [data-result="correct"] { border-color: #6fae90; }
+.assistant-quiz-options [data-result="incorrect"] { border-color: #c79a56; }
+.assistant-feedback:not(:empty) { padding: .48rem .6rem; border-radius: .5rem; }
+.assistant-exercise .assistant-action { background: #174aa1; border-color: #174aa1; color: #fff; }
+.assistant-exercise .assistant-action:hover { background: #102b58; }
+.assistant-flashcard { min-height: 7.5rem; padding: .85rem; border: 1px solid #b8ccee; border-radius: .75rem; background: #edf4ff; }
+.assistant-flashcard[data-flipped="true"] { background: #e9f7f5; border-color: #a2cfc7; }
+.assistant-flashcard p { margin-block: .32rem 0; }
+.assistant-card-actions { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .5rem; }
+.assistant-exam-settings { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem .7rem; }
+.assistant-exam-settings label { display: grid; flex: 1 1 8.3rem; min-width: 0; gap: .25rem; font-weight: 700; }
+.assistant-exam-settings select { width: 100%; }
+.assistant-exam-result:not(:empty) { margin-top: .65rem; padding: .65rem; border: 1px solid #cadbef; border-radius: .65rem; }
+.assistant-exam-result h5 { margin: 0; font-size: 1.03rem; color: #173b72; }
+.assistant-exam-result ol { padding-inline-start: 1.45rem; }
+.assistant-exam-result li + li { margin-top: .45rem; }
+.assistant-exam-result details { margin-top: .7rem; background: #f3f7ff; }
+.assistant-exam-result details ol { padding-inline-start: 2rem; padding-inline-end: .6rem; }
