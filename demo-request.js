@@ -4,9 +4,9 @@ if (form) {
     const sector = form.elements.namedItem("sector");
     const product = new URL(location.href).searchParams.get("product");
     const notes = form.elements.namedItem("message");
-    if (notes && !notes.value && (product === "deera" || product === "kuwaitedu")) {
+    if (notes && !notes.value && (product === "deera" || product === "kuwaitedu" || product === "baseera")) {
         const ar = document.documentElement.lang === "ar";
-        const title = product === "deera" ? (ar ? "ديرة" : "DEERA") : "KuwaitEdu School Edition";
+        const title = product === "deera" ? (ar ? "ديرة" : "DEERA") : product === "baseera" ? (ar ? "بصيرة" : "Baseera") : "KuwaitEdu School Edition";
         notes.value = ar ? "أرغب في عرض تعريفي لمنتج " + title + "." : "I would like a demo of " + title + ".";
         if (product === "kuwaitedu" && !sector.value) sector.value = "school";
     }
