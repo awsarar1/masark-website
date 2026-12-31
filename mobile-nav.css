@@ -1,0 +1,44 @@
+header.top.shell.mobile-nav {
+  width:calc(100% - 2rem); min-height:4.5rem; padding-block:.75rem;
+  gap:.5rem; align-items:center;
+}
+.mobile-nav .header-actions {gap:.55rem;flex-wrap:nowrap}
+.mobile-nav .brand {gap:.45rem;font-size:1rem}
+header.mobile-nav .brand img {width:2.75rem;height:2.75rem}
+.mobile-nav .brand small {font-size:.63rem}
+.mobile-nav .languages a[aria-current] {display:none}
+.mobile-nav .languages a {min-height:44px;font-size:.88rem;font-weight:650;gap:.4rem}
+.mobile-nav .menu-toggle {
+  width:44px;height:44px;background:#103774;color:white;border:0;
+  border-radius:13px;display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.menu-toggle:focus-visible {outline:3px solid #2170d5;outline-offset:3px}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after {
+  display:block;position:relative;width:21px;height:2px;border-radius:2px;background:white;
+}
+.menu-toggle span::before,.menu-toggle span::after {position:absolute;content:'';top:-6px}
+.menu-toggle span::after {top:6px}
+.menu-open .menu-toggle span {background:transparent}
+.menu-open .menu-toggle span::before {top:0;transform:rotate(45deg)}
+.menu-open .menu-toggle span::after {top:0;transform:rotate(-45deg)}
+header.mobile-nav #site-links {
+  display:none;flex:1 0 100%;background:white;border:1px solid #d6e3f4;
+  border-radius:18px;padding:10px;gap:0;box-shadow:0 6px 20px #102b5810;
+}
+header.mobile-nav.menu-open #site-links {display:grid;grid-template-columns:1fr}
+.mobile-nav #site-links a {
+  display:flex;align-items:center;justify-content:space-between;min-height:47px;
+  padding:.5rem .9rem;text-decoration:none;font-size:1rem;color:#102b58;
+}
+.mobile-nav #site-links a:not(.header-request)::after {
+  content:'';width:7px;height:7px;border-block-start:2px solid;border-inline-end:2px solid;
+  transform:rotate(45deg);color:#6885a7;margin-inline-end:4px;
+}
+[dir=rtl] .mobile-nav #site-links a:not(.header-request)::after {transform:rotate(-45deg)}
+.mobile-nav #site-links a:is([aria-current],:hover) {background:#eaf3ff;border-radius:10px;color:#174aa1}
+.mobile-nav #site-links .header-request {justify-content:center;background:#174aa1;color:white;border:0;border-radius:11px;margin-top:8px}
+@media(max-width:22rem) {
+  header.top.shell.mobile-nav {width:calc(100% - 1.25rem)}
+  .mobile-nav .languages .flag {display:none}
+  .mobile-nav .header-actions {gap:.2rem}
+}
