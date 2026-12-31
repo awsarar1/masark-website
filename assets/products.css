@@ -1,0 +1,57 @@
+@font-face{
+  font-family:DeeraArabic;
+  src:url("/assets/deera/NotoSansArabic_900Black.ttf") format("truetype");
+  font-weight:900;
+  font-display:swap;
+}
+.products{--panel-gap:clamp(1rem,1.9vw,1.75rem);--card-radius:1.1rem;--blue:#00389f}
+.products .shell{width:min(90rem,calc(100% - clamp(3rem,6.25vw,6rem)))}
+.products .top{min-height:clamp(6.2rem,7.2vw,7rem)}
+.products .top nav{gap:.5rem clamp(1rem,2vw,2rem)}
+.products .top nav a{font-size:clamp(1rem,1.33vw,1.24rem);font-weight:700}
+.products .brand{font-size:clamp(1rem,1.5vw,1.35rem)}
+.products .brand img{width:3.8rem;height:4rem}
+.products .brand small{font-size:.7em}
+.products h1{color:var(--ink);font-size:clamp(2.5rem,5.45vw,5.2rem);font-weight:900;line-height:1.35;margin:clamp(.6rem,1.05vw,1rem) 0 clamp(.9rem,1.22vw,1.2rem)}
+.products:lang(ar) h1,.products:lang(ar) #deera h2{font-family:DeeraArabic,"Segoe UI",sans-serif}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap)}
+.catalog article{
+  display:flex;flex-direction:column;min-width:0;border:1px solid #bdcee6;
+  background:var(--white);border-radius:var(--card-radius);overflow:hidden
+}
+.product-visual{aspect-ratio:2.06;display:flex;align-items:center;overflow:hidden;position:relative;container-type:inline-size}
+.product-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.deera-visual{background:linear-gradient(110deg,#073caa,#0033a0)}
+.kuwait-window{position:absolute;left:-17%;top:5%;width:61%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.35cqi solid #ffd35f}
+.kuwait-window img{position:absolute;left:11%;width:95%;height:75%;object-position:48% 58%}
+.deera-logo{direction:rtl;position:absolute;right:6%;width:44%;display:flex;justify-content:center;align-items:center;color:white;gap:.12em;font-size:14cqi;font-family:DeeraArabic,Arial,sans-serif;font-weight:900;line-height:1.12}
+.deera-logo .word{display:block;text-align:center;white-space:nowrap}
+.deera-logo .word span{color:#ff725e}
+.deera-logo small{display:block;font:bold .24em/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:.57em;padding-inline-start:.57em;margin-top:1em;color:#ffd35f}
+.petals{display:flex;align-items:flex-end;gap:.08em;transform:rotate(-7deg);margin-inline-start:.06em;font-size:.85em;position:relative;bottom:.08em}
+.petals i{background:#ffd35f;width:.205em;height:.77em;border-radius:.2em .2em .07em .07em;position:relative}
+.petals i::before{content:"";box-sizing:content-box;position:absolute;width:.39em;height:.39em;border-radius:50%;background:#ff725e;left:-.10em;top:.1em;border:.042em solid #072654}
+.petals i:nth-child(2){height:1.07em}
+.petals i:nth-child(3){height:.54em}
+.product-copy{flex:1;display:flex;align-items:stretch;flex-direction:column;padding:clamp(1.25rem,2vw,2rem)}
+.products .catalog h2{font-size:clamp(1.66rem,2.74vw,2.6rem);line-height:1.45;font-weight:900}
+.products .catalog h2 bdi{font-weight:800;letter-spacing:-.025em}
+.products .catalog p{font-size:clamp(1.1rem,1.6vw,1.52rem);font-weight:600;line-height:1.67;margin:1rem 0 clamp(1.65rem,2.6vw,2.6rem);color:var(--ink)}
+.product-actions{display:flex;align-items:center;gap:.6rem clamp(1rem,2.7vw,2.65rem);flex-wrap:wrap;margin-top:auto;font-size:clamp(1.04rem,1.53vw,1.45rem);font-weight:750}
+.product-actions a{display:inline-flex;align-items:center;min-height:2.8rem;justify-content:center}
+.product-actions .button{padding:.55em 1.5em;gap:.35em;border-radius:.69rem;line-height:1.55}
+.product-actions a:not(.button){color:var(--blue);text-decoration:none}
+.product-actions a:not(.button):hover{text-decoration:underline}
+.products .footer{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;align-items:center;border-top:1px solid #b4c6df;margin-top:clamp(1.65rem,2.35vw,2.2rem);padding-block:1rem}
+.products .footer small{font-size:.78rem}
+@media(min-width:69.01rem) and (max-width:79rem){.products .top nav{column-gap:.86rem}.products .top nav a{font-size:.96rem}.products .brand img{width:3rem;height:3.3rem}}
+@media(max-width:61rem){.product-actions{gap:.4rem 1.15rem}.product-actions .button{padding-inline:1em}}
+@media(max-width:48rem){
+ .products .shell{width:calc(100% - 2rem)}.catalog{grid-template-columns:1fr}
+ .products .brand{font-size:1rem}.products .brand img{width:2.6rem;height:2.9rem}
+ .products h1{font-size:2.5rem;margin:1rem 0 1.35rem}
+ .products .top nav{gap:.2rem .9rem}.products .top nav a{font-size:.95rem}
+ .products .catalog h2{font-size:clamp(1.36rem,6.15vw,2rem)}.products .catalog p{margin:.55rem 0 1.2rem;font-size:1.07rem}
+}
+@media(max-width:25rem){.product-actions{gap:.4rem 1rem;font-size:1rem}.product-copy{padding:1.05rem}.product-actions .button{padding-inline:.93rem}.products .shell{width:calc(100% - 1.5rem)}}
+@media(max-width:21.95rem){.product-actions a{width:100%}}

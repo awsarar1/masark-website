@@ -203,3 +203,14 @@ figcaption a { color: var(--blue); }
 @media (max-width: 23rem) {
   .product-features { grid-template-columns: 1fr; }
 }
+
+/* Keep the product link in normal flow, also on narrow screens. */
+.top nav a[aria-current="page"]{color:var(--blue);text-decoration:underline;text-decoration-thickness:.17em;text-underline-offset:.7em}
+@media (min-width:69.01rem) and (max-width:76rem){
+  .top{column-gap:.8rem}
+  .top nav{column-gap:.9rem}
+  .top nav a{font-size:.95rem}
+}
+@media (max-width:69rem){
+  .top nav a[aria-current="page"]{text-underline-offset:.3em}
+}
