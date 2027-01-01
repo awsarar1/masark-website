@@ -20,22 +20,24 @@
   <link rel="stylesheet" href="/assets/assistant-practice.css?v=1">
   <script type="module" src="/assets/assistant-practice.js?v=1"></script>
   <link rel='stylesheet' href='/mobile-nav.css'>
-  <script src='/mobile-nav.js' defer></script>
-</head>
-<body>
+  <script src='/mobile-nav.js?v=brand1' defer></script>
+<link rel="stylesheet" href="/masark.css?v=brand1"><script defer src="/gsap.min.js"></script><script defer src="/ScrollTrigger.min.js"></script><script defer src="/interactive.js?v=brand1"></script></head>
+<body data-page="home">
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
   <header class="top shell">
     <a class="brand" href="/"><img src="/assets/masark-logo.jpg" alt="" width="54" height="54"><span>مسارك الذكية<small>MASARK SMART CO.</small></span></a>
     <nav aria-label="التنقّل الرئيسي"><a href="/products/">منتجاتنا</a><a class="" href="#schools">للمدارس</a><a class="" href="#universities">للجامعات</a><a class="" href="#governance">الحوكمة</a><a class="" href="#about">من نحن</a><a href="#studio">الاستوديو التعليمي</a></nav>
-    <div class="header-actions">
+    <div class="header-actions"><button id="mx-motion" type="button" aria-label="إيقاف الحركة">Ⅱ</button>
       <div class="languages" aria-label="لغة الموقع"><a href="/" lang="ar" hreflang="ar" aria-current="page"><span class="flag flag-kw" aria-hidden="true"></span>العربية</a><a href="/en/" lang="en" hreflang="en"><span class="flag flag-uk" aria-hidden="true"></span>English</a></div>
       <a class="button header-request" href="#contact">اطلب عرضًا</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="home-title">
+    <section class="mx-intro"><div class="mx-city"></div><div class="mx-wrap"><div class="mx-lead"><strong class="mx-label">شركة تقنية كويتية</strong><h1>من الكويت،<br><span>لكل قطاع مساره</span></h1><p>نطوّر منصات للتعلّم، وأدوات ذكية لخدمة المساهمين، وألعابًا تجمع العائلة على شاشة واحدة.</p><div class="mx-links"><a class="mx-btn" href="#discover">اكتشف منتجاتنا ←</a><a href="#about">تعرّف على مسارك</a></div></div>
+<div class="mx-paths"><a href="#discover" data-select="1"><span>01<b>↖</b></span>المدارس<small>KuwaitEdu</small></a><a href="#discover" data-select="2"><span>02<b>↖</b></span>الجامعات<small>المساعد الأكاديمي</small></a><a href="#discover" data-select="0"><span>03<b>↖</b></span>الجمعيات التعاونية<small>بصيرة</small></a><a href="#discover" data-select="3"><span>04<b>↖</b></span>العائلات<small>ديرة</small></a></div></div></section><section class="mx-gallery" id="discover"><div class="mx-bar"><h2>جرّب منتجات مسارك</h2><div class="mx-tabs"><button aria-pressed="true" data-tab="0">بصيرة</button><button aria-pressed="false" data-tab="1">KuwaitEdu</button><button aria-pressed="false" data-tab="2">المساعد الأكاديمي</button><button aria-pressed="false" data-tab="3">ديرة</button></div></div>
+<article class="mx-feature mx-0" ><div><strong class="mx-label">بصيرة · الجمعيات التعاونية</strong><h3>كيف تعرف أن التفاح يوشك على النفاد؟</h3><p>يربط «بصيرة» أسئلة المساهمين بحركة المخزون، وينبّه مدير الفرع عندما يزداد الطلب على سلعة.</p><div class="mx-links"><a class="mx-btn" href="/baseera/#trial">جرّب دور المدير ←</a><a href="/?product=baseera#contact">اطلب عرضًا</a></div></div><figure><img alt="" src="/baseera/assets/family-1280.webp"><figcaption><b>●　مثال لتنبيه الفرع</b>زاد الطلب على التفاح اليوم. راجع الكمية المتاحة.</figcaption></figure></article><article class="mx-feature mx-1" hidden><div><strong class="mx-label">KuwaitEdu · المدارس</strong><h3>ماذا يتعلّم الطالب بعد نشاط اليوم؟</h3><p>يرى الطالب مهاراته على شجرة المعرفة ويتابع المعلّم تقدّمه من نشاط إلى آخر.</p><div class="mx-links"><a class="mx-btn" href="/kuwaitedu/#knowledge-tree">استكشف شجرة المعرفة ←</a><a href="/?product=kuwaitedu#contact">اطلب عرضًا</a></div></div><figure><img alt="" src="/assets/masark-knowledge-forest-900.jpg"><figcaption><b>●　شجرة المعرفة</b>اختر مرحلة لترى كيف تنمو المهارات.</figcaption></figure></article><article class="mx-feature mx-2" hidden><div><strong class="mx-label">المساعد الأكاديمي · الجامعات</strong><h3>كيف تساعد الطالب على المراجعة؟</h3><p>جرّب اختبارًا قصيرًا وبطاقات مراجعة للطالب، أو استكشف إعداد اختبار ونموذج تصحيح للمعلّم.</p><div class="mx-links"><a class="mx-btn" href="/#assistant-practice">جرّب المساعد ←</a><a href="/?product=university#contact">اطلب عرضًا</a></div></div><figure><img alt="" src="/assets/assistants/student-assistant.jpg"><figcaption><b>●　المساعدات الأكاديمية</b>أمثلة للطلبة وأعضاء هيئة التدريس.</figcaption></figure></article><article class="mx-feature mx-3" hidden><div><strong class="mx-label">ديرة · العائلات</strong><h3>من يعرف الكويت أكثر؟</h3><p>ثماني ألعاب كويتية تجمع العائلة على شاشة واحدة. ابدأ بسؤال سريع من أجواء ديرة.</p><div class="mx-links"><button class="mx-btn" data-play>العب جولة ←</button><a href="/?product=deera#contact">اطلب عرضًا</a></div></div><figure><strong lang="ar" dir="rtl">ديرة<span>.</span></strong><figcaption><b>●　تحدّي الديرة</b>سؤال واحد لجميع أفراد العائلة.</figcaption></figure></article></section><section class="hero shell" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1 id="home-title">الذكاء الاصطناعي في صميم عمل مؤسستك التعليمية</h1>
+        <h2 id="home-title">الذكاء الاصطناعي في صميم عمل مؤسستك التعليمية</h2>
         <p>نطوّر منصات ومساعدات ذكية للمدارس والجامعات. نبدأ من أهداف مؤسستك، وندمج الذكاء الاصطناعي في التعليم والعمل اليومي، مع صلاحيات واضحة ومراجعة بشرية ومؤشرات تقيس الأثر.</p>
         <div class="hero-actions">
           <a class="button primary" href="#contact">اطلب عرضًا</a>
@@ -148,7 +150,7 @@
             <option value="">اختر نوع المؤسسة</option>
             <option value="school">مدرسة</option>
             <option value="university">جامعة</option>
-            <option value="other">مؤسسة أخرى</option>
+            <option value="coop">جمعية تعاونية</option><option value="family">عائلة أو جهة ترفيهية</option><option value="other">مؤسسة أخرى</option>
           </select></label>
         </div>
         <label>ما الذي ترغب في استكشافه؟ (اختياري)<textarea name="message" rows="3" maxlength="600"></textarea></label>
@@ -160,6 +162,6 @@
       </form>
     </section>
   </main>
-  <footer class="footer shell">© 2026 شركة مسارك الذكية · الكويت</footer>
+  <footer class="footer shell">© 2026 شركة مسارك الذكية · الكويت<small dir="ltr"><a href="https://commons.wikimedia.org/wiki/File:Kuwait_City%27s_popular_landmarks_Liberty_Tower_%26_Kuwait_Towers.jpg">Kuwait Towers · Mahrs Multiverse</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · تصغير واقتصاص</small></footer>
 </body>
 </html>

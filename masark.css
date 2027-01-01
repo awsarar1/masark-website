@@ -1,0 +1,133 @@
+@font-face{font-family:Mad;src:local("Madani Arabic Regular");font-weight:400}
+@font-face{font-family:Mad;src:local("Madani Arabic Medium");font-weight:500}
+@font-face{font-family:Mad;src:local("Madani Arabic Bold");font-weight:600 750}
+@font-face{font-family:Mad;src:local("Madani Arabic Extra Bold");font-weight:800 900}
+:root{--deep:#06265e;--sky:#d9ecff;--width:min(1280px,88%);--display:"Segoe UI",Arial,sans-serif}
+:root:lang(ar){--display:Mad,Tahoma,Arial,sans-serif}
+html:not(.mx-still){scroll-behavior:smooth}
+body[data-page]{background:#ffffff;color:#102d5a}
+body[data-page=home]{background:#fff}
+body[data-page] :is(h1,h2,h3,.top,.mx-intro,.mx-gallery,.mx-index,.mx-btn,.mx-edu,.mx-dialog){font-family:var(--display)}
+[data-page] .skip{position:absolute;top:-200px;z-index:100}.skip:focus{top:1rem!important;background:white;color:#143558;padding:12px}
+body header.top.shell{margin:0;width:100%;padding:14px max(5%,calc(50vw - 660px));min-height:94px;background:var(--deep);color:white;border-bottom:1px solid #ffffff2b;position:relative;z-index:5;gap:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top .brand,.top nav,.top .header-actions,.mx-edu{display:flex;align-items:center;gap:12px}
+body .top .brand{font-size:18px;line-height:1.45;font-weight:800;text-decoration:none}
+body .top .brand img{width:50px;height:50px;border-radius:10px}
+body .top .brand small{display:block;color:#e0eafb;font:600 11px/1.4 var(--display);letter-spacing:.5px}
+body .top nav{gap:clamp(14px,1.45vw,26px)}
+body header.top nav a{font-size:15px;font-weight:600;text-decoration:none}
+body .top:not(.mobile-nav) nav a:is(:hover,[aria-current]){color:var(--sky)}
+body .top .header-actions .languages a{color:white;font-size:14px}
+body .top .languages a[aria-current]{display:none}
+body .top .languages a:hover{background:#204161}
+body .top .header-request,body .mx-intro .mx-btn,body .contact .primary{background:var(--sky);color:var(--deep);border:0;border-radius:28px;font-weight:700;padding:10px 22px;min-height:44px}
+#mx-motion{padding:0;font:18px Arial;color:white;cursor:pointer;border-radius:50%;border:1px solid #ffffff63;background:#0a2b4899;width:44px;height:44px}
+.mx-intro{position:relative;color:white;isolation:isolate;background:var(--deep);overflow:hidden;margin-top:-94px;padding-top:94px}
+body[data-page=home] header.top{background:linear-gradient(#06265ebb,#06265e11)}
+.mx-city{position:absolute;inset:-2% 0 0;z-index:-1;background:linear-gradient(0deg,#06265e 1%,transparent 62%),linear-gradient(90deg,#102d5a56,#06265e 82%),url(/assets/kuwait-towers.webp) center/cover}
+html[dir=ltr] .mx-city{background:linear-gradient(0deg,#06265e 1%,transparent 62%),linear-gradient(90deg,#06265e 16%,#102d5a55),url(/assets/kuwait-towers.webp) right 36%/75% auto no-repeat}
+.mx-wrap,.mx-gallery{width:var(--width);margin-inline:auto}
+.mx-wrap{padding-block:clamp(50px,8vh,92px) 38px}
+.mx-lead{width:min(660px,62%)}
+.mx-label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;color:var(--accent,var(--sky))}
+.mx-label:before{content:"";width:34px;height:3px;background:currentColor}
+.mx-lead h1{font-size:clamp(45px,5vw,78px);line-height:1.38;font-weight:800;margin:15px 0;letter-spacing:-.02em}
+html[dir=ltr] .mx-lead h1{font-size:clamp(44px,4.5vw,70px);line-height:1.08;margin-block:24px}
+.mx-lead h1 span{color:var(--sky)}
+.mx-lead p,.mx-feature p{font-size:clamp(17px,1.4vw,21px);line-height:1.85;max-width:530px;color:#e7f2ff;font-weight:500}
+.mx-links,.mx-index,.mx-tabs,.mx-bar{display:flex;align-items:center;flex-wrap:wrap;gap:24px}
+.mx-links{margin-top:30px;font-weight:700}.mx-links a,.mx-paths a,.mx-index a{text-decoration:none}
+.mx-btn,.mx-tabs button,.mx-dialog button,.mx-index a{cursor:pointer;border:none;border-radius:9px;display:inline-flex;align-items:center;font-size:16px;line-height:1.6;font-weight:700;min-height:48px;padding:12px 22px;background:var(--accent,#0062af);color:white}
+.mx-btn,.mx-paths a,.mx-tabs button,.mx-index a,.button{transition:background-color .22s,transform .22s,filter .22s}
+.mx-btn:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.mx-paths{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(46px,8vh,88px);border-block:1px solid #ffffff45}
+.mx-paths a{display:block;border-inline-end:1px solid #ffffff47;padding:22px 28px;font-size:clamp(18px,1.5vw,23px);font-weight:700}
+.mx-paths a:last-child{border:0}.mx-paths a:first-child{background:#2786c826}.mx-paths a:hover{background:#0062af}
+.mx-paths span{color:var(--sky);display:flex;justify-content:space-between;align-items:center;font:16px Arial;margin-bottom:12px}.mx-paths b{font-size:24px}.mx-paths small{display:block;font-size:15px;color:#d0dfee;font-weight:400}
+.mx-gallery{padding-block:72px 85px}.mx-bar{justify-content:space-between;margin-bottom:30px}.mx-bar h2{font-size:clamp(27px,2.6vw,42px)}
+.mx-tabs,.mx-index{gap:9px}.mx-tabs button,.mx-index a{background:none;color:#102d5a;border:1px solid #b8ccd0;border-radius:40px;padding:8px 18px;font:600 15px var(--display);min-height:44px}.mx-tabs button[aria-pressed=true],.mx-index a:hover{color:white;background:#06265e;border-color:#06265e}
+.mx-feature{--accent:#0062af;display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;color:#06265e;background:#eef4fe;align-items:stretch}.mx-feature[hidden]{display:none}
+.mx-1{--accent:#0062af;background:#e7f2ff;color:#102d5a}.mx-2{--accent:#0062af;background:#f0f6fc;color:#102d5a}.mx-3{--accent:#0033a0;background:#eef4fe;color:#102d5a}
+.mx-feature>div{align-self:center;padding:clamp(32px,4vw,65px)}
+.mx-feature h3{font-size:clamp(32px,3.2vw,51px);line-height:1.45;margin:16px 0;font-weight:800}
+.mx-feature p{color:inherit}.mx-feature figure{position:relative;display:grid;place-items:center;margin:0;min-height:480px;background:radial-gradient(circle at 20% 10%,#325bac,#072865 70%)}.mx-feature img{position:absolute;width:100%;height:100%;object-fit:cover}.mx-feature figure>strong{color:white;font:900 100px var(--display);transform:rotate(-7deg)}.mx-feature figure>strong span{color:#ffc24b}.mx-feature figcaption{position:absolute;bottom:5%;inset-inline-start:5%;max-width:90%;padding:15px 20px;background:white;border-radius:14px;box-shadow:0 12px 28px #06265e26;font-weight:500}.mx-feature figcaption b{display:block;color:var(--accent)}
+[data-page=home] .hero{background:linear-gradient(120deg,#dceefe,#f4faff);color:#102d5a;width:var(--width);border-radius:24px;gap:32px;padding:4%}
+#home-title{font-size:clamp(30px,3vw,48px);line-height:1.45}
+[data-page=home] .hero :is(p,small,.audience,.hero-visual a,.brochure-download){color:#284764}
+[data-page=home] .hero :is(.hero-visual a,.brochure-download){border-color:#98b9cf;background:#ffffff80}
+[data-page=home] .hero .primary{background:#1157ad;color:white}
+[data-page=home] .hero .hero-visual img{border-radius:16px 90px 16px 16px;object-fit:cover;aspect-ratio:1.45}
+[data-page=home] .audience:hover{background:#cee4fa}
+[data-page=home] :is(.audience,.audience-paths){border-color:#aac3d7}
+[data-page=home] :is(.university,.masark-studio){background:#f1f7fc}
+[data-page=home] :is(.contact,.footer){background:var(--deep);color:white}
+[data-page] .footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:44px;background:var(--deep);color:white;width:100%;padding:32px 6%}
+body[data-page] .footer a{color:#dbf4ff}
+
+.mx-edu{justify-content:space-between;padding-block:25px}
+[data-page=kuwaitedu] .hero{background:linear-gradient(125deg,#102d5a,#06265e);border-radius:22px}
+[data-page=kuwaitedu] .primary{background:var(--sky);color:var(--deep)}
+[data-page=kuwaitedu] .lesson,[data-page=kuwaitedu] .evidence{padding-block:48px}
+[data-page=kuwaitedu] .hero h1{font-size:clamp(34px,3.9vw,60px);line-height:1.36}
+body .baseera-app .bs-hero{background:linear-gradient(120deg,#dbeafa,#f0f6fc);color:#06265e}
+body .baseera-app .bs-hero :is(h1,h2,.tag){color:#0062af}
+body .baseera-app .bs-hero img{border-radius:24px 104px 24px 24px}
+body .baseera-app .subnav{padding-block:20px;flex-wrap:wrap}
+body .baseera-app :is(#manage,#trial,#screens,#secure){scroll-margin-top:22px}
+body .baseera-app .bs-hero a{display:inline-flex;align-items:center;min-height:44px}
+body.products main.shell{width:var(--width);padding-top:30px}
+body.products main h1{font:800 clamp(38px,4.3vw,65px)/1.4 var(--display);margin:0 0 16px}
+.mx-index{margin-bottom:35px}
+body.products .catalog{display:grid;grid-template-columns:1fr;gap:32px}
+body.products .catalog article{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#e5f2ff;border:none;border-radius:22px}
+body.products .catalog .product-visual{aspect-ratio:auto;min-height:330px;grid-area:1/2}
+body.products .catalog .product-copy{align-self:center;padding:clamp(24px,4vw,58px)}
+body.products .catalog #baseera{background:#eef4fe}body.products .catalog #deera{background:#eef4fe}
+body.products .catalog #baseera .product-visual{grid-area:1/1}
+body.products .catalog .product-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+body.products .catalog .product-actions a{margin:0}
+.mx-dialog{border:none;border-radius:20px;width:min(92%,490px);padding:28px;color:#112f51}
+.mx-dialog::backdrop{background:#04192cbb}.mx-dialog button{margin:6px;font:600 16px var(--display)}.mx-dialog p{margin:18px 0}.mx-dialog button:first-child{float:inline-end;background:#e1edf7;color:#092749;padding:10px 17px}.mx-dialog [role=status]{background:#eef4fe;padding:15px;border-radius:12px}
+body[data-page] :focus-visible{outline:3px solid #ec982a;outline-offset:3px}
+@media(max-width:1152px){body header.mobile-nav.top.shell{width:100%;padding:12px 4%;min-height:78px}body .top.mobile-nav .brand{font-size:16px}body .top.mobile-nav .brand small{font-size:11px}.mx-intro{margin-top:-78px;padding-top:78px}.mx-paths a{padding:18px}.mx-lead{width:70%}.mx-feature .mx-links{gap:14px}}
+@media(max-width:800px){
+:root{--width:90%}.mx-wrap{padding-block:36px 26px}.mx-lead{width:100%}.mx-lead h1,html[dir=ltr] .mx-lead h1{font-size:clamp(33px,9.6vw,50px)}.mx-lead p,.mx-feature p{font-size:16px}.mx-label{font-size:14px}
+.mx-intro .mx-city{background:linear-gradient(0deg,#06265e 12%,transparent 58%,#061f38aa 99%),linear-gradient(90deg,#102d5a55,#06265ece),url(/assets/kuwait-towers.webp) 20% center/cover}
+html[dir=ltr] .mx-intro .mx-city{background:linear-gradient(0deg,#06265e 14%,#06265e55 50%,#06265ecf 98%),linear-gradient(90deg,#06265e99,#102d5a44),url(/assets/kuwait-towers.webp) 15% center/cover}
+.mx-links{gap:18px;font-size:14px;margin-top:22px}.mx-btn,.mx-intro .mx-btn,body .mx-intro .mx-btn{font-size:14px;padding:10px 15px}.mx-paths{grid-template-columns:repeat(2,1fr);margin-top:90px}.mx-paths a{padding:14px 10px;font-size:16px;background:#06265e77}.mx-paths small{font-size:13px}.mx-paths span{margin-bottom:4px;font-size:13px}.mx-paths a:nth-child(2){border-inline-end:0}.mx-paths a:nth-child(-n+2){border-bottom:1px solid #ffffff40}
+.mx-gallery{padding-block:36px}.mx-bar{gap:18px;margin-bottom:20px}.mx-tabs,.mx-index{gap:5px}.mx-tabs button,.mx-index a{font-size:13px;padding:6px 10px}
+.mx-feature,body.products .catalog article{grid-template-columns:1fr}.mx-feature>div{padding:24px 6%}.mx-feature h3{font-size:28px}.mx-feature figure{min-height:280px}.mx-feature figcaption{font-size:14px;padding:12px}
+body.products .catalog article .product-visual,body.products .catalog #baseera .product-visual{grid-area:auto;min-height:0;aspect-ratio:1.8}
+[data-page=home] .hero{padding:24px 5%}.mx-edu{font-size:14px}.mx-edu .company-link{display:inline}.mx-edu .wordmark{max-width:65%}.mx-edu small{font-size:12px}.mx-dialog{padding:18px}
+}
+@media(max-width:420px){body header.top.mobile-nav .header-actions{gap:5px}body .top.mobile-nav .brand img{width:38px;height:38px}body .top.mobile-nav .brand{font-size:14px;gap:5px}body .top.mobile-nav .brand small{font-size:10px}body .top .languages .flag{display:none}body .top.mobile-nav .languages a{padding:0 4px;font-size:13px}#mx-motion{width:38px;height:38px}}
+@media(max-width:355px){body .top.mobile-nav .brand img{display:none}}
+.mx-still *{transition:none!important}
+[data-page=home] .hero .arrow{border-color:#34619b}
+[data-page=home] .hero .brochure-download :is(bdi,span){color:#184e88}
+[data-page=home] .hero a:focus-visible{outline-color:#1755a4}
+[data-page=home] header.top.menu-open{background:var(--deep)}
+body .baseera-app .bs-hero .cta{background:#0062af;color:white}
+body header.top .languages a:focus-visible{outline-color:#ffbf66}
+@media(min-width:801px){html[dir=ltr] .mx-city{background:linear-gradient(0deg,#06265e 1%,transparent 62%),linear-gradient(90deg,#06265e 26%,#06265e80 59%,#102d5a66),url(/assets/kuwait-towers.webp) right center/75% auto no-repeat}}
+@media(min-width:1153px) and (max-width:1300px){body header.top.shell{padding-inline:3%}body header.top nav a{font-size:14px}body .top nav{gap:12px}body .top .brand{font-size:16px}body .top .header-request{padding-inline:15px}}
+@media(max-height:790px) and (min-width:901px){.mx-wrap{padding-block:32px 24px}.mx-lead h1,html[dir=ltr] .mx-lead h1{font-size:clamp(44px,4vw,60px);margin-block:10px}.mx-paths{margin-top:40px}.mx-paths a{padding-block:15px}.mx-lead .mx-links{margin-top:20px}}
+@media(max-width:420px){.mx-edu .wordmark{font-size:13px}.mx-paths a{font-size:15px}.mx-paths small{font-size:12px}}
+
+body[data-page]{--ink:#102d5a;--blue:#0062af;--navy:#102d5a;--pale:#eef4fe;--forest:#102d5a;--lime:#d9ecff;--body:#365474}
+body header.top .header-request,body .mx-intro .mx-btn,body .contact .primary{background:white;color:#06265e;box-shadow:0 4px 14px #06265e21}
+body header.top .header-request:hover,body .mx-intro .mx-btn:hover,body .contact .primary:hover{background:#d9ecff;color:#06265e}
+.mx-intro .mx-label:before,.mx-feature .mx-label:before{background:#2786c8}
+.mx-paths a:first-child{background:#2786c82b}.mx-paths a:hover,.mx-paths a:focus-visible{background:#0062af}
+.mx-tabs button[aria-pressed=true],.mx-index a:hover{background:#0062af;border-color:#0062af}
+.mx-tabs button:hover{border-color:#0062af}
+body[data-page=home] .hero{background:linear-gradient(120deg,#dfebfa,#eef4fe)}
+body[data-page=kuwaitedu] .hero p{color:#eef4fe}
+body[data-page=kuwaitedu] .hero .secondary{border-color:#b3d3f4}
+body[data-page=kuwaitedu] .hero .secondary:hover{background:#0062af}
+body[data-page=kuwaitedu] .mx-edu small{color:#375379}
+body[data-page=home] .top{background:linear-gradient(#06265ef0,#06265e44)}
+body[data-page] .top .brand img{object-fit:contain;background:white}
+body[data-page] .top.mobile-nav .header-request{background:#0062af;color:white}
+body[data-page] .footer,body[data-page=home] .contact{background:#102d5a}
+.mx-paths small,.mx-lead p{color:#eef4fe}

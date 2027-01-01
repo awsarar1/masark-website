@@ -5,7 +5,7 @@ if (masthead) {
   const request = actions.querySelector('.header-request');
   const toggle = document.createElement('button');
   const arabic = document.documentElement.lang === 'ar';
-  const small = matchMedia('(max-width: 48rem)');
+  const small = matchMedia('(max-width: 72rem)');
   toggle.type = 'button';
   toggle.className = 'menu-toggle';
   toggle.innerHTML = '<span></span>';

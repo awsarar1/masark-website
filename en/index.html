@@ -20,22 +20,24 @@
   <link rel="stylesheet" href="/assets/assistant-practice.css?v=1">
   <script type="module" src="/assets/assistant-practice.js?v=1"></script>
   <link rel='stylesheet' href='/mobile-nav.css'>
-  <script src='/mobile-nav.js' defer></script>
-</head>
-<body>
+  <script src='/mobile-nav.js?v=brand1' defer></script>
+<link rel="stylesheet" href="/masark.css?v=brand1"><script defer src="/gsap.min.js"></script><script defer src="/ScrollTrigger.min.js"></script><script defer src="/interactive.js?v=brand1"></script></head>
+<body data-page="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top shell">
     <a class="brand" href="/en/"><img src="/assets/masark-logo.jpg" alt="" width="54" height="54"><span>Masark Smart<small>شركة مسارك الذكية</small></span></a>
     <nav aria-label="Main navigation"><a href="/products/en/">Products</a><a class="" href="#schools">Schools</a><a class="" href="#universities">Universities</a><a class="" href="#governance">Governance</a><a class="" href="#about">About</a><a href="#studio">Content studio</a></nav>
-    <div class="header-actions">
+    <div class="header-actions"><button id="mx-motion" type="button" aria-label="Pause motion">Ⅱ</button>
       <div class="languages" aria-label="Site language"><a href="/" lang="ar" hreflang="ar"><span class="flag flag-kw" aria-hidden="true"></span>العربية</a><a href="/en/" lang="en" hreflang="en" aria-current="page"><span class="flag flag-uk" aria-hidden="true"></span>English</a></div>
       <a class="button header-request" href="#contact">Request a demo</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="home-title">
+    <section class="mx-intro"><div class="mx-city"></div><div class="mx-wrap"><div class="mx-lead"><strong class="mx-label">A Kuwaiti technology company</strong><h1>From Kuwait,<br><span>a path for every sector</span></h1><p>We build learning platforms, tools that help cooperatives serve their members, and games for the whole family.</p><div class="mx-links"><a class="mx-btn" href="#discover">Explore products →</a><a href="#about">About Masark</a></div></div>
+<div class="mx-paths"><a href="#discover" data-select="1"><span>01<b>↗</b></span>Schools<small>KuwaitEdu</small></a><a href="#discover" data-select="2"><span>02<b>↗</b></span>Universities<small>Academic assistant</small></a><a href="#discover" data-select="0"><span>03<b>↗</b></span>Cooperatives<small>Baseera</small></a><a href="#discover" data-select="3"><span>04<b>↗</b></span>Families<small>Deera</small></a></div></div></section><section class="mx-gallery" id="discover"><div class="mx-bar"><h2>Try our products</h2><div class="mx-tabs"><button aria-pressed="true" data-tab="0">Baseera</button><button aria-pressed="false" data-tab="1">KuwaitEdu</button><button aria-pressed="false" data-tab="2">Academic assistant</button><button aria-pressed="false" data-tab="3">Deera</button></div></div>
+<article class="mx-feature mx-0" ><div><strong class="mx-label">Baseera · Cooperatives</strong><h3>What if the apples sell out before dinner?</h3><p>Baseera connects member questions with stock movements and alerts the branch manager when demand rises.</p><div class="mx-links"><a class="mx-btn" href="/baseera/en/#trial">Try the manager’s role →</a><a href="/en/?product=baseera#contact">Request a demo</a></div></div><figure><img alt="" src="/baseera/assets/family-1280.webp"><figcaption><b>●　Sample branch alert</b>Apple demand is up. Check remaining stock.</figcaption></figure></article><article class="mx-feature mx-1" hidden><div><strong class="mx-label">KuwaitEdu · Schools</strong><h3>What comes after today’s lesson?</h3><p>Students see their skills grow on the Knowledge Tree while teachers follow their progress from one activity to the next.</p><div class="mx-links"><a class="mx-btn" href="/kuwaitedu/en/#knowledge-tree">Explore the Knowledge Tree →</a><a href="/en/?product=kuwaitedu#contact">Request a demo</a></div></div><figure><img alt="" src="/assets/masark-knowledge-forest-900.jpg"><figcaption><b>●　Knowledge Tree</b>Choose a stage to see skills grow.</figcaption></figure></article><article class="mx-feature mx-2" hidden><div><strong class="mx-label">Academic assistant · Universities</strong><h3>How can students practise independently?</h3><p>Try a quiz and study cards as a student, or explore how an instructor builds an exam and marking guide.</p><div class="mx-links"><a class="mx-btn" href="/en/#assistant-practice">Try the assistant →</a><a href="/en/?product=university#contact">Request a demo</a></div></div><figure><img alt="" src="/assets/assistants/student-assistant.jpg"><figcaption><b>●　Academic assistants</b>Examples for students and faculty.</figcaption></figure></article><article class="mx-feature mx-3" hidden><div><strong class="mx-label">Deera · Families</strong><h3>Who knows Kuwait best?</h3><p>Eight Kuwaiti games bring the family together on one screen. Start with a quick sample question.</p><div class="mx-links"><button class="mx-btn" data-play>Play a round →</button><a href="/en/?product=deera#contact">Request a demo</a></div></div><figure><strong lang="ar" dir="rtl">ديرة<span>.</span></strong><figcaption><b>●　Deera challenge</b>One question for the whole family.</figcaption></figure></article></section><section class="hero shell" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1 id="home-title">AI built around the work of your institution</h1>
+        <h2 id="home-title">AI built around the work of your institution</h2>
         <p>We build platforms and AI assistants for schools and universities. We start with your goals, integrate AI into everyday teaching and operations, and define access, human review and measures of impact.</p>
         <div class="hero-actions">
           <a class="button primary" href="#contact">Request a demo</a>
@@ -148,7 +150,7 @@
             <option value="">Select an institution type</option>
             <option value="school">School</option>
             <option value="university">University</option>
-            <option value="other">Other institution</option>
+            <option value="coop">Cooperative</option><option value="family">Family or entertainment group</option><option value="other">Other institution</option>
           </select></label>
         </div>
         <label>What would you like to explore? (optional)<textarea name="message" rows="3" maxlength="600"></textarea></label>
@@ -160,6 +162,6 @@
       </form>
     </section>
   </main>
-  <footer class="footer shell">© 2026 Masark Smart Co. · Kuwait</footer>
+  <footer class="footer shell">© 2026 Masark Smart Co. · Kuwait<small dir="ltr"><a href="https://commons.wikimedia.org/wiki/File:Kuwait_City%27s_popular_landmarks_Liberty_Tower_%26_Kuwait_Towers.jpg">Kuwait Towers · Mahrs Multiverse</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped</small></footer>
 </body>
 </html>

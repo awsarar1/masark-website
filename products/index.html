@@ -17,20 +17,20 @@
   <link rel="stylesheet" href="/language.css">
   <link rel="stylesheet" href="/assets/products.css?v=1">
   <link rel='stylesheet' href='/mobile-nav.css'>
-  <script src='/mobile-nav.js' defer></script>
-</head>
-<body class="products">
+  <script src='/mobile-nav.js?v=brand1' defer></script>
+<link rel="stylesheet" href="/masark.css?v=brand1"><script defer src="/gsap.min.js"></script><script defer src="/ScrollTrigger.min.js"></script><script defer src="/interactive.js?v=brand1"></script></head>
+<body data-page="products" class="products">
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
   <header class="top shell">
     <a class="brand" href="/"><img src="/assets/masark-logo.jpg" alt="" width="54" height="54"><span>مسارك الذكية<small dir="ltr">MASARK SMART CO.</small></span></a>
     <nav aria-label="التنقّل الرئيسي"><a aria-current="page" href="/products/">منتجاتنا</a><a class="" href="/#schools">للمدارس</a><a class="" href="/#universities">للجامعات</a><a class="" href="/#governance">الحوكمة</a><a class="" href="/#about">من نحن</a><a href="/#studio">الاستوديو التعليمي</a></nav>
-    <div class="header-actions">
+    <div class="header-actions"><button id="mx-motion" type="button" aria-label="إيقاف الحركة">Ⅱ</button>
       <div class="languages" aria-label="لغة الموقع"><a href="/products/" lang="ar" hreflang="ar" aria-current="page"><span class="flag flag-kw" aria-hidden="true"></span>العربية</a><a href="/products/en/" lang="en" hreflang="en"><span class="flag flag-uk" aria-hidden="true"></span>English</a></div>
       <a class="button header-request" href="/#contact">اطلب عرضًا</a>
     </div>
   </header>
   <main id="main" class="shell">
-    <h1>منتجاتنا</h1>
+    <h1>منتجاتنا</h1><div class="mx-index"><a href="#deera">ديرة ↓</a><a href="#baseera">بصيرة ↓</a><a href="#kuwaitedu">KuwaitEdu ↓</a></div>
     <div class="catalog">
       <article id="deera">
         <div class="product-visual deera-visual" aria-hidden="true" dir="rtl">
@@ -43,7 +43,7 @@
         <div class="product-copy">
           <h2>ديرة</h2>
           <p>ثماني ألعاب كويتية على شاشة واحدة. تسابقوا على الكنز، حلّوا قضية، أو احزروا المثل من الصورة.</p>
-          <div class="product-actions">
+          <div class="product-actions"><button class="mx-btn" data-play>العب جولة ←</button>
             <a class="button blue" download="Deera-Masark-POSTER.pdf" href="/assets/brochures/DEERA-AR.pdf?v=e7869fc7">حمّل بروشور ديرة <bdi>PDF</bdi></a>
             <a href="/?product=deera#contact" aria-label="اطلب عرضًا لديرة">اطلب عرضًا</a>
           </div>
